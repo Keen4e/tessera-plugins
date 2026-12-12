@@ -3,6 +3,7 @@
     "name": "English"
   },
   "screen": {
+    "loading": "Photo on its way",
     "no_card": "Put an SD card with photos in the screen",
     "no_folder": "This folder is not on the SD card",
     "no_photos": "No JPEG photos in this folder",

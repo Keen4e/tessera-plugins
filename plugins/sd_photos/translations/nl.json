@@ -3,6 +3,7 @@
     "name": "Nederlands"
   },
   "screen": {
+    "loading": "Foto komt eraan",
     "no_card": "Stop een SD-kaart met foto's in het scherm",
     "no_folder": "Deze map staat niet op de SD-kaart",
     "no_photos": "Geen JPEG-foto's in deze map",

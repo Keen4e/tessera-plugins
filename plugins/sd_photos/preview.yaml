@@ -1,4 +1,5 @@
-# What tools/preview.py shows (docs/PREVIEW.md): the bench has no SD card, so the tile says so.
+# What tools/preview.py shows (docs/PREVIEW.md): the bench has no SD card, so the tile says so. store.png was made with two
+# photos from Unsplash in place of a card (https://unsplash.com/license): the lake by Adam Vradenburg, the house by Omri D. Cohen.
 tiles:
   - tile: photos
     name: No card

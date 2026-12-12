@@ -29,10 +29,12 @@ class Frame {
     shuffled_ = std::strcmp(options["order"] | "shuffled", "by_name") != 0;
     const char *fit = options["fit"] | "auto";
     fit_ = std::strcmp(fit, "contain") == 0 ? tessera::Fit::CONTAIN : std::strcmp(fit, "cover") == 0 ? tessera::Fit::COVER : tessera::Fit::AUTO;
+    // Until the first photo is there, and where none comes: a few words in the middle.
     words_ = ui::text(parent, Font::BODY, theme::MUTED);
     lv_obj_set_size(words_, width, 2 * ui::line_height(Font::BODY));
     lv_obj_set_pos(words_, 0, (height - 2 * ui::line_height(Font::BODY)) / 2);
     lv_obj_set_style_text_align(words_, LV_TEXT_ALIGN_CENTER, 0);
+    say("loading");
     if (!ui::pictures()) return;
     place_ = ui::picture(parent, tessera::Placeholder::NONE);
     lv_obj_set_size(place_, width, height);
@@ -47,7 +49,7 @@ class Frame {
     if (card != sd::Card::READY) {
       // Another card, or the same one again: its folder is read anew.
       listed_ = false;
-      if (card == sd::Card::STARTING) return;
+      if (card == sd::Card::STARTING) return say("loading");
       ui::set_picture(place_, "");
       return say(card == sd::Card::UNREADABLE ? "unreadable" : card == sd::Card::EMPTY ? "no_card" : "no_slot");
     }
@@ -86,6 +88,7 @@ class Frame {
     if (!count) return say("no_photos");
     for (size_t i = 0; i < count; ++i) order_.push_back(static_cast<uint16_t>(i));
     shuffle();
+    say("loading");
     show();
   }
   // Every photo once before any comes again.
@@ -106,6 +109,7 @@ class Frame {
     const std::string name = roomy::plain(folder_of_.entries()[order_[at_]].name);
     ui::set_picture(place_, sd::address((folder_ == "/" ? "/" : folder_ + "/") + name), fit_);
   }
+  // A few words, or none (a photo lies there, which may leave room beside it).
   void say(const char *key) { ui::set_text(words_, key ? plugin_->text(key) : ""); }
 
   const tessera::Plugin *plugin_;
