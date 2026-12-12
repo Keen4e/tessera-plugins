@@ -16,7 +16,7 @@ plugin is done.
    carries out the plugin's `fetch` (JSON from a web service) with its own code.
 4. A tile of a plugin is `plugin:<plugin id>.<tile id>` in a screen's layout. The core gives it a card's drawing area
    while its page is on the glass, hands it the data the app sent (`on_state`), and ticks it once a second (`on_tick`).
-5. The plugin API is 0.33 on Tessera's dev branch; the release has 0.32. A manifest names the lowest minor whose
+5. The plugin API is 0.34 on Tessera's dev branch; the release has 0.32. A manifest names the lowest minor whose
    parts it uses: `api: "0.8"`, `"0.9"` for `Font::DIGITS`, `ui::covers`, `Tone::GOOD`, `ui::set_fill` and
    `ui::tone_color`, `"0.10"` for pictures on a tile, `ui::text` and `tap_point()`, `"0.11"` for `on_press` and
    `on_step`, `"0.12"` for options that keep lists (`multiple`, `search`), a fetch with `each` or `{name|,}`,
@@ -37,7 +37,7 @@ plugin is done.
    clocks' digits (`Font::DIGITS_LARGE`, `DIGITS_PAGE`) and a sound louder than the screen (`audio::raise_volume`), and `"0.30"` for a line
    that rolls (`ui::marquee`), and `"0.31"` for `tessera::wish` on a tile, a card or a popup, its fields besides
    `PLAYING`, `MUTED` and `ON_OFF`, and `Popup::on_state`, and `"0.33"` for the SD card (`tessera::sd`, the address
-   `sd:/...`). A plugin builds on a core with the
+   `sd:/...`), and `"0.34"` for a photo that dissolves into the next (`ui::dissolve`). A plugin builds on a core with the
    same major and at least its minor, unless a minor after its own is listed as a break: while the major is 0 a name may
    change its meaning, and the core lists those minors (only 0.4 so far); a form a minor takes away fails in the
    compiler at its call instead. So a plugin of 0.7 builds on a core of 0.24, one of 0.3

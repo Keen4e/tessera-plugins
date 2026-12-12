@@ -1,9 +1,9 @@
-# SD photos: a photo frame that needs no network (plugin API 0.33, docs/FIRMWARE_API.md "The SD card"). The photos of a
+# SD photos: a photo frame that needs no network (plugin API 0.34, docs/FIRMWARE_API.md "The SD card"). The photos of a
 # folder of the SD card in the screen, one after the other, on a tile or over the whole screensaver. The smallest plugin
 # with `tessera::sd`: a folder that is listed, and an address of a file for a place. docs/MANIFEST.md has every field.
 id: sd_photos
-version: 0.1.2
-api: "0.33"
+version: 0.2.0
+api: "0.34"
 icon: image
 maintainer: MaxGramser
 license: MIT
@@ -31,6 +31,8 @@ tiles:
           choices: [{ value: shuffled, label: shuffled }, { value: by_name, label: by_name }] }
       - { id: fit, kind: choice, label: fit, hint: fit_hint, default: auto,
           choices: [{ value: auto, label: fit_auto }, { value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
+      - { id: change, kind: choice, label: change, hint: change_hint, default: dissolve,
+          choices: [{ value: dissolve, label: change_dissolve }, { value: cut, label: change_cut }] }
 
 savers:
   # A step of its own in the screensaver: the photos over the whole glass.
@@ -49,5 +51,7 @@ savers:
           choices: [{ value: shuffled, label: shuffled }, { value: by_name, label: by_name }] }
       - { id: fit, kind: choice, label: fit, hint: fit_hint, default: auto,
           choices: [{ value: auto, label: fit_auto }, { value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
+      - { id: change, kind: choice, label: change, hint: change_hint, default: dissolve,
+          choices: [{ value: dissolve, label: change_dissolve }, { value: cut, label: change_cut }] }
       - { id: clock, kind: choice, label: clock, hint: clock_hint, default: none,
           choices: [{ value: none, label: clock_none }, { value: bottom_left, label: bottom_left }, { value: bottom_right, label: bottom_right }, { value: top_left, label: top_left }, { value: top_right, label: top_right }] }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+- A photo dissolves softly into the next, on a tile and as the screensaver. **Next photo** set to **At once** changes it as
+  before. Needs a screen with plugin API 0.34; only the ESP32-P4 screens dissolve.
+- With the order on Shuffled the photos could stop at one for good: when a new round began with the photo that stood there.
+
 ## 0.1.2
 - A picture the screen cannot show (an iPhone's HEIC, a PNG, a damaged JPEG) is named on the screen for ten seconds, with how
   many more there are, instead of being passed over in silence. When nothing else is in the folder, the words stay.

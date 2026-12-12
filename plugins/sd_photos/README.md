@@ -16,6 +16,7 @@ It is an example too: the smallest plugin that reads the SD card
 
 **Crop** says how a photo meets its place. **Automatic** fills it when the photo is about its shape, and shows the
 whole photo when it is not (a tall photo on a wide screen). **Always fill** crops every photo, **Never crop** none.
+**Next photo** lets a photo dissolve softly into the next, or changes it at once.
 On the screensaver **Clock** puts the time and the date small in a corner.
 
 **Folder** is the folder on the card, such as `/Holiday`; `/` takes the whole card. Folders inside it count too.

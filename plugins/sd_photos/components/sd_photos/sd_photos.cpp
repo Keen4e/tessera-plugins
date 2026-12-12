@@ -42,6 +42,7 @@ class Frame {
     lv_obj_set_size(place_, width, height);
     lv_obj_set_pos(place_, 0, 0);
     if (corner >= 0) lv_obj_set_style_radius(place_, corner, 0);
+    if (std::strcmp(options["change"] | "dissolve", "dissolve") == 0) ui::dissolve(place_, DISSOLVE_MS);
     // What is left out, over the photo on a shade that keeps it readable: made after the photo, so it lies over it.
     width_ = width;
     height_ = height;
@@ -72,6 +73,8 @@ class Frame {
     }
     const uint32_t now = millis();
     if (noted_at_ && now - noted_at_ >= NOTE_MS) hide_note();
+    // Once the photo stands: words that come on the glass while it dissolves would end that at once.
+    if (untold_ && shown_at_ && now - shown_at_ > DISSOLVE_MS + 500) note();
     if (shown_at_ && now - shown_at_ >= static_cast<uint32_t>(seconds_) * 1000 && order_.size() > 1) next();
   }
 
@@ -79,8 +82,8 @@ class Frame {
     if (state == tessera::PictureState::SHOWN) {
       const uint32_t now = millis();
       shown_at_ = now ? now : 1;
-      say(nullptr);
-      return note();
+      if (at_ < order_.size()) standing_ = order_[at_];
+      return;  // the words under it stay: the photo covers them
     }
     if (sd::card() != sd::Card::READY || at_ >= order_.size()) return;
     // A JPEG the screen cannot read after all: left out from now on, and the next one takes its turn.
@@ -97,7 +100,7 @@ class Frame {
   void theme() { ui::set_color(words_, theme::MUTED); }
 
  private:
-  static constexpr uint32_t NOTE_MS = 10000;
+  static constexpr uint32_t NOTE_MS = 10000, DISSOLVE_MS = 1200;
   static bool jpeg(const tessera::Text &name) {
     const size_t dot = name.rfind('.');
     const char kind = dot == tessera::Text::npos || dot + 1 >= name.size() ? 0 : name[dot + 1];
@@ -105,6 +108,7 @@ class Frame {
   }
   void list(bool ok) {
     at_ = 0;
+    standing_ = NONE;
     shown_at_ = 0;
     left_out_ = 0;
     left_out_name_.clear();
@@ -136,13 +140,13 @@ class Frame {
   // No photo to show: what was left out, for as long as it is so, or that there is none at all.
   void nothing() {
     hide_note();
+    standing_ = NONE;
     ui::set_picture(place_, "");
     if (left_out_) ui::set_text(words_, left_out_text());
     else say("no_photos");
   }
   // Said once over the photos, and again only when another one turns out to be left out.
   void note() {
-    if (!untold_) return;
     untold_ = false;
     const std::string text = left_out_text();
     const int pad = ui::mm(1), room = width_ - 2 * pad;
@@ -162,10 +166,11 @@ class Frame {
     noted_at_ = 0;
     lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
   }
-  // Every photo once before any comes again.
+  // Every photo once before any comes again, and never the one that stands now first: it would come twice in a row.
   void shuffle() {
     if (!shuffled_) return;
     for (size_t i = order_.size(); i > 1; --i) std::swap(order_[i - 1], order_[random_uint32() % i]);
+    if (order_.size() > 1 && order_[0] == standing_) std::swap(order_[0], order_[1 + random_uint32() % (order_.size() - 1)]);
   }
   void next() {
     if (++at_ >= order_.size()) {
@@ -176,12 +181,17 @@ class Frame {
   }
   void show() {
     if (at_ >= order_.size()) return;
+    const uint16_t file = order_[at_];
+    if (file == standing_) {  // the only photo left: it stands already, and nobody says so again
+      const uint32_t now = millis();
+      shown_at_ = now ? now : 1;
+      return;
+    }
     shown_at_ = 0;  // its time starts when it is on the glass
-    const std::string name = roomy::plain(folder_of_.entries()[order_[at_]].name);
+    const std::string name = roomy::plain(folder_of_.entries()[file].name);
     ui::set_picture(place_, sd::address((folder_ == "/" ? "/" : folder_ + "/") + name), fit_);
   }
-  // A few words, or none (a photo lies there, which may leave room beside it).
-  void say(const char *key) { ui::set_text(words_, key ? plugin_->text(key) : ""); }
+  void say(const char *key) { ui::set_text(words_, plugin_->text(key)); }
 
   const tessera::Plugin *plugin_;
   std::string folder_;
@@ -191,6 +201,8 @@ class Frame {
   sd::Folder folder_of_;                // goes with the tile: an answer on its way is then never heard
   tessera::List<uint16_t> order_;
   size_t at_ = 0, left_out_ = 0;
+  static constexpr uint16_t NONE = 0xFFFF;
+  uint16_t standing_ = NONE;            // the photo on the glass, by its place in the folder's list
   std::string left_out_name_;
   bool untold_ = false, note_high_ = false;
   int width_ = 0, height_ = 0;

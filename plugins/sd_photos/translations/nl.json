@@ -39,6 +39,10 @@
     "bottom_left": "Linksonder",
     "bottom_right": "Rechtsonder",
     "top_left": "Linksboven",
-    "top_right": "Rechtsboven"
+    "top_right": "Rechtsboven",
+    "change": "Volgende foto",
+    "change_hint": "Vloeiend laat een foto zacht overgaan in de volgende, op schermen die dat kunnen (de ESP32-P4-schermen).",
+    "change_dissolve": "Vloeiend",
+    "change_cut": "Direct"
   }
 }

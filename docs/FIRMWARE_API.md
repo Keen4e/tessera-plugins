@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.33)
+# The firmware API (plugin API 0.34)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.33"` for the parts those
-brought; the plugin API 0.33 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.34"` for the parts those
+brought; the plugin API 0.34 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -653,6 +653,11 @@ and the place keeps what it shows until then. `on_picture` says what came: `SHOW
 `FAILED` (no JPEG: a PNG or a HEIC is not read; or too large for the memory that is free).
 `Turn` and a reflection do nothing here. The manifest's `pictures` says how many places you make, as for any picture.
 
+**One photo into the next (0.34).** `ui::dissolve(place, ms)`, once after `ui::picture`, lets every next photo come through
+the one before it in `ms` (1000 when you say nothing). The ESP32-P4 screens do it; on every other, and while a live camera is
+on the glass, the photo changes at once. What lies over the place in the same parent, a clock or a line of words, goes
+along. Something new that comes over the photo ends it there, so wait with words of your own until it is over.
+
 **Rules.**
 
 - **The card is only read.** There is no call that writes, deletes or formats.
@@ -1189,7 +1194,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.33"`; the plugin API 0.33 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.34"`; the plugin API 0.34 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1256,6 +1261,7 @@ brought:
 | 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 | 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
 | 0.33 | The SD card in the screen: `tessera::sd` (`card()`, `Folder`, `File`, `address()`), the address `sd:/...` for `ui::set_picture`, the feature `sd_card`, and a screensaver step of its own with `when: always` and neither `data` nor `domains`. `tools/check.py` refuses `tessera::sd` in a plugin of an older `api`. |
+| 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens. `tools/check.py` refuses it in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").
