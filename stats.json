@@ -4,7 +4,7 @@
   "air_quality": {
    "likes": 12,
    "rating": 4.6,
-   "ratings": 38,
+   "ratings": 39,
    "homes": 40
   },
   "av_wall_panel_controls": {
@@ -113,10 +113,10 @@
    "likes": 9,
    "rating": 4.5,
    "ratings": 23,
-   "homes": 32
+   "homes": 33
   },
   "ora": {
-   "likes": 20,
+   "likes": 21,
    "rating": 4.7,
    "ratings": 54,
    "homes": 81
@@ -194,10 +194,10 @@
    "homes": 8
   },
   "screen_camera": {
-   "likes": 26,
+   "likes": 27,
    "rating": 4.7,
    "ratings": 105,
-   "homes": 101
+   "homes": 102
   },
   "sd_photos": {
    "likes": 0,
@@ -278,9 +278,9 @@
    "homes": 57
   },
   "waste_collection": {
-   "likes": 22,
+   "likes": 23,
    "rating": 4.6,
-   "ratings": 88,
+   "ratings": 89,
    "homes": 62
   },
   "waste_overview": {

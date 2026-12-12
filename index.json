@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-12T14:29:14Z",
+ "generated": "2026-12-12T15:51:35Z",
  "plugin_api": "0.33",
  "blocked": [],
  "featured": [
@@ -3432,13 +3432,13 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "0.1.1",
-    "sha": "3fa44c78288ef3963cc3386726c7d1db6b516765",
+    "version": "0.1.2",
+    "sha": "7a9845bebbc87d305961516bca17c568956a3cd1",
     "date": "2026-12-12"
    },
    "manifest": {
     "id": "sd_photos",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "api": "0.33",
     "icon": "image",
     "maintainer": "MaxGramser",
@@ -3465,7 +3465,7 @@
        "max": "6x6",
        "full": true
       },
-      "memory": 1000,
+      "memory": 1200,
       "pictures": 1,
       "example": "tile_example",
       "options": [
@@ -3533,7 +3533,7 @@
       "icon": "image",
       "step": "own",
       "when": "always",
-      "memory": 1200,
+      "memory": 1400,
       "pictures": 1,
       "example": "saver_example",
       "options": [
@@ -3633,10 +3633,12 @@
       "loading": "Photo on its way",
       "no_card": "Put an SD card with photos in the screen",
       "no_folder": "This folder is not on the SD card",
-      "no_photos": "No JPEG photos in this folder",
+      "no_photos": "No photos in this folder",
       "unreadable": "This SD card cannot be read. Format it as exFAT or FAT32",
       "no_slot": "This screen has no SD card slot",
-      "no_pictures": "This screen shows no pictures"
+      "no_pictures": "This screen shows no pictures",
+      "left_out": "{file} not supported. Use JPEG",
+      "left_out_more": "{file} +{n} not supported. Use JPEG"
      },
      "app": {
       "name": "SD photos",
@@ -3675,10 +3677,12 @@
       "loading": "Foto komt eraan",
       "no_card": "Stop een SD-kaart met foto's in het scherm",
       "no_folder": "Deze map staat niet op de SD-kaart",
-      "no_photos": "Geen JPEG-foto's in deze map",
+      "no_photos": "Geen foto's in deze map",
       "unreadable": "Deze SD-kaart is niet te lezen. Formatteer hem als exFAT of FAT32",
       "no_slot": "Dit scherm heeft geen SD-kaartslot",
-      "no_pictures": "Dit scherm toont geen foto's"
+      "no_pictures": "Dit scherm toont geen foto's",
+      "left_out": "{file} niet ondersteund. Gebruik JPEG",
+      "left_out_more": "{file} +{n} niet ondersteund. Gebruik JPEG"
      },
      "app": {
       "name": "SD-foto's",
@@ -3711,10 +3715,10 @@
     }
    },
    "readme": {
-    "en": "# SD photos\n\nA photo frame that needs no network. Put a microSD card with photos in the screen, and it shows them one after the\nother, on a tile or over the whole glass as the screensaver. The photos stay on the card: they go to no server, not\neven to Home Assistant.\n\nIt is an example too: the smallest plugin that reads the SD card\n([docs/FIRMWARE_API.md](../../docs/FIRMWARE_API.md), \"The SD card\").\n\n## Set up\n\n1. Copy your photos to a microSD card. Any card as you buy it will do (FAT32 or exFAT).\n2. Put the card in the screen.\n3. Add the plugin to the screen in Tessera. The screen builds once.\n4. Place the **SD photos** tile on a page, or add **SD photos** to the screensaver with **Add from plugins**.\n\n**Crop** says how a photo meets its place. **Automatic** fills it when the photo is about its shape, and shows the\nwhole photo when it is not (a tall photo on a wide screen). **Always fill** crops every photo, **Never crop** none.\nOn the screensaver **Clock** puts the time and the date small in a corner.\n\n**Folder** is the folder on the card, such as `/Holiday`; `/` takes the whole card. Folders inside it count too.\n\n## Good to know\n\n- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. A PNG or an iPhone's HEIC is passed over.\n- Photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large\n  photo takes a few seconds to prepare; the one before it stays until then.\n- The card is only read. Nothing on it is ever changed, deleted or formatted.\n- At most 2000 photos of a folder take part.\n\n## Privacy\n\nThe photos are read by the screen itself and never leave it. The plugin uses no network.\n"
+    "en": "# SD photos\n\nA photo frame that needs no network. Put a microSD card with photos in the screen, and it shows them one after the\nother, on a tile or over the whole glass as the screensaver. The photos stay on the card: they go to no server, not\neven to Home Assistant.\n\nIt is an example too: the smallest plugin that reads the SD card\n([docs/FIRMWARE_API.md](../../docs/FIRMWARE_API.md), \"The SD card\").\n\n## Set up\n\n1. Copy your photos to a microSD card. Any card as you buy it will do (FAT32 or exFAT).\n2. Put the card in the screen.\n3. Add the plugin to the screen in Tessera. The screen builds once.\n4. Place the **SD photos** tile on a page, or add **SD photos** to the screensaver with **Add from plugins**.\n\n**Crop** says how a photo meets its place. **Automatic** fills it when the photo is about its shape, and shows the\nwhole photo when it is not (a tall photo on a wide screen). **Always fill** crops every photo, **Never crop** none.\nOn the screensaver **Clock** puts the time and the date small in a corner.\n\n**Folder** is the folder on the card, such as `/Holiday`; `/` takes the whole card. Folders inside it count too.\n\n## Good to know\n\n- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. It cannot show a PNG or an\n  iPhone's HEIC: the screen names such a file for ten seconds and goes on with the others. An iPhone takes JPEG from now\n  on with Settings > Camera > Formats > Most Compatible.\n- JPEG photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large\n  photo takes a few seconds to prepare; the one before it stays until then.\n- The card is only read. Nothing on it is ever changed, deleted or formatted.\n- At most 2000 photos of a folder take part.\n\n## Privacy\n\nThe photos are read by the screen itself and never leave it. The plugin uses no network.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.1.1\n- The tile and the screensaver say that the first photo is on its way, instead of staying empty for a few seconds.\n\n## 0.1.0\n- First version: the photos of a folder on the SD card in the screen, on a tile or as the screensaver. Needs a screen\n  with plugin API 0.33 and an SD card slot that Tessera drives.\n"
+    "en": "# Changelog\n\n## 0.1.2\n- A picture the screen cannot show (an iPhone's HEIC, a PNG, a damaged JPEG) is named on the screen for ten seconds, with how\n  many more there are, instead of being passed over in silence. When nothing else is in the folder, the words stay.\n\n## 0.1.1\n- The tile and the screensaver say that the first photo is on its way, instead of staying empty for a few seconds.\n\n## 0.1.0\n- First version: the photos of a folder on the SD card in the screen, on a tile or as the screensaver. Needs a screen\n  with plugin API 0.33 and an SD card slot that Tessera drives.\n"
    },
    "image": "store.png"
   },
@@ -13155,14 +13159,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "0.1.2",
-    "sha": "3e00d41a33ffd19a91110970159062a2686244d7",
-    "date": "2026-11-29",
-    "tag": "v0.1.2"
+    "version": "0.2.0",
+    "sha": "54cbeb7b9665caf11cb090fe1f88d60d8d5a128c",
+    "date": "2026-12-12",
+    "tag": "v0.2.0"
    },
    "manifest": {
     "id": "printer_monitor",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "api": "0.25",
     "icon": "printer-3d",
     "maintainer": "Jabbada-x",
@@ -13187,6 +13191,9 @@
       },
       "memory": 5120,
       "example": "example",
+      "domains": [
+       "camera"
+      ],
       "options": [
        {
         "id": "status",
@@ -13310,6 +13317,14 @@
        }
       ]
      }
+    ],
+    "cards": [
+     {
+      "id": "printer_camera",
+      "name": "camera_card",
+      "wide": true,
+      "pictures": 1
+     }
     ]
    },
    "translations": {
@@ -13333,7 +13348,8 @@
       "tool_4": "Temperatur Werkzeug 4",
       "chamber": "Bauraumtemperatur",
       "layer": "Aktuelle Schicht",
-      "layers": "Schichten gesamt"
+      "layers": "Schichten gesamt",
+      "camera_card": "Druckerkamera"
      },
      "screen": {
       "select_status": "Status wählen",
@@ -13361,7 +13377,11 @@
       "tool_2": "Kopf 2",
       "tool_3": "Kopf 3",
       "tool_4": "Kopf 4",
-      "chamber": "Bauraum"
+      "chamber": "Bauraum",
+      "camera_loading": "Kamerabild wird geladen",
+      "camera_select": "Kamera in der Kachel auswählen",
+      "camera_unsupported": "Display unterstützt keine Bilder",
+      "camera_unavailable": "Kamerabild nicht verfügbar"
      }
     },
     "en": {
@@ -13384,7 +13404,8 @@
       "tool_4": "Tool 4 temperature",
       "chamber": "Chamber temperature",
       "layer": "Current layer",
-      "layers": "Total layers"
+      "layers": "Total layers",
+      "camera_card": "Printer camera"
      },
      "screen": {
       "select_status": "Set status",
@@ -13412,17 +13433,21 @@
       "tool_2": "Tool 2",
       "tool_3": "Tool 3",
       "tool_4": "Tool 4",
-      "chamber": "Chamber"
+      "chamber": "Chamber",
+      "camera_loading": "Loading camera picture",
+      "camera_select": "Choose a camera in the tile settings",
+      "camera_unsupported": "Pictures unavailable on this display",
+      "camera_unavailable": "Camera picture unavailable"
      }
     }
    },
    "readme": {
-    "de": "# 3D-Druckmonitor\n\nDie 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr Platz kommen geschätzte Restzeit, Druckdatei, Schicht und Temperaturen hinzu. Die Ganzseitenansicht bietet Platz für das Bett, vier Druckköpfe und den Bauraum.\n\n## Einrichtung\n\n1. Den Drucker in Home Assistant einrichten und prüfen, ob Status und Fortschritt Werte liefern. Für Creator 5 und Creator 5 Pro die [FlashForge Creator 5 Integration](https://github.com/Jabbada-x/ha-flashforge-creator5) verwenden.\n2. In Tessera unter **Plugins** den **3D-Druckmonitor** auswählen, zum Display hinzufügen und den Firmware-Bau sowie die Installation abwarten.\n3. Im Layout die Kachel **3D-Drucker** hinzufügen und die Sensoren für **Druckstatus** und **Druckfortschritt** auswählen.\n4. Die Kachel bei Bedarf vergrößern und weitere Sensoren zuweisen. Beim Creator 5 stehen Druckdatei, Restzeit, Bett und vier Druckköpfe zur Auswahl. Beim Pro kommt der Bauraum hinzu. Felder ohne passenden Sensor können leer bleiben.\n5. Für einen weiteren Drucker eine zweite Kachel mit dessen eigenen Sensoren anlegen.\n\n## Installation über GitHub oder einen lokalen Ordner\n\nUnter **Plugins** lässt sich das [GitHub-Repository](https://github.com/Jabbada-x/tessera-printer-monitor) auch per Link hinzufügen. Für eine lokale Installation diesen Ordner unter `tessera-plugins/printer_monitor/` im Home-Assistant-Konfigurationsordner ablegen und in Tessera auswählen.\n\n## Andere Drucker\n\nOctoPrint liefert beispielsweise Druckerstatus, Fortschritt, Dateiname sowie aktuelle Bett- und Düsentemperaturen. Für die Restzeit lässt sich aus dem geschätzten Endzeitpunkt per Home-Assistant-Template ein Dauer-Sensor ableiten. [OctoPrint-Integration](https://www.home-assistant.io/integrations/octoprint/#sensor)\n\n| Messwert | Erwarteter Home-Assistant-Sensor |\n| --- | --- |\n| Status | Text. Bekannte Zustände werden übersetzt, weitere erscheinen im Original. |\n| Fortschritt | Zahlenwert von 0 bis 100 mit `%` oder ohne Einheit. Quellen von 0 bis 1 per Template-Sensor auf Prozent umrechnen. |\n| Restzeit | Zahlenwert in `s`, `min` oder `h`. |\n| Datei | Datei- oder Auftragsname als Text. |\n| Temperaturen | Zahlenwerte in °C, °F oder K. Die kleinen Balken haben eine gemeinsame Skala von 0 bis 300 °C. |\n| Schicht | Optionale Zahlensensoren für aktuelle Schicht und Gesamtzahl. |\n\nFehlt der Fortschritt, zeigt die Kachel einen Strich und einen leeren Balken. Die Restzeit folgt der zuletzt gemeldeten Schätzung. Tessera liefert jeder Kachel die ausgewählten Sensorwerte. Die Drucker-Zugangsdaten bleiben in der Home-Assistant-Integration.\n\nVersion 0.1.2 wurde erfolgreich auf Tessera-Displays mit 4, 7 und 10 Zoll getestet.\n\n[Validierung und Store-Veröffentlichung](VALIDATION.md)\n",
-    "en": "<a href=\"https://www.buymeacoffee.com/Jabbada\" target=\"_blank\"><img src=\"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png\" alt=\"Buy Me a Coffee\" style=\"height: 60px !important;width: 217px !important;\" ></a>\n\n# 3D Printer Monitor\n\nSee your 3D printer’s status and progress on Tessera. The 1×1 tile shows the current status, a percentage and a progress bar. As space increases, the tile can show the estimated remaining time, print file, current layer and temperatures. A full-page tile has room for the bed, four print heads and the chamber.\n\n## Set up\n\n1. In Home Assistant, add your printer and confirm that its status and progress sensors have values. For a Creator 5 or Creator 5 Pro, use the [FlashForge Creator 5 integration](https://github.com/Jabbada-x/ha-flashforge-creator5).\n2. In Tessera under **Plugins**, select **3D Printer Monitor**, add it to your display and wait for the firmware build and installation.\n3. In the layout editor, add **3D Printer** and select the printer's **Print status** and **Print progress** sensors.\n4. Enlarge the tile and select any additional sensors. For the Creator 5, assign its print file, remaining print time, bed temperature and tools 1–4. The Creator 5 Pro also has a chamber sensor. Leave unavailable options empty.\n5. To monitor another printer, add a second tile and select its own sensors.\n\n## Install from GitHub or a local folder\n\nIn **Plugins → Add with a link**, use the [plugin repository](https://github.com/Jabbada-x/tessera-printer-monitor). For a local install, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera.\n\n## Other printers\n\nFor example, OctoPrint exposes the current printer state, job completion percentage, file name and actual bed and nozzle temperatures. To display its estimated finish timestamp as time remaining, expose the difference as a duration sensor in Home Assistant. [OctoPrint integration](https://www.home-assistant.io/integrations/octoprint/#sensor)\n\n| Reading | Expected Home Assistant sensor |\n| --- | --- |\n| Status | Text. Common states are translated. Other states are shown as reported. |\n| Progress | Numeric 0–100 with `%` or no unit. Convert a 0–1 source to percent through a Home Assistant template sensor. |\n| Remaining time | Numeric duration in `s`, `min` or `h`. |\n| File | Text containing the file or job name. |\n| Temperatures | Numeric values in °C, °F or K. The short bars share a 0–300 °C scale. |\n| Layers | Optional numeric current and total layer sensors. |\n\nMissing progress is shown as a dash with an empty bar. The remaining time reflects the latest estimate from Home Assistant. Tessera delivers the selected sensor readings to each tile. Printer credentials stay in the Home Assistant integration.\n\n## Validation\n\nVersion 0.1.2 was tested successfully on physical 4-, 7- and 10-inch Tessera displays.\n\nSee [validation and release preparation](VALIDATION.md).\n"
+    "de": "# 3D-Druckmonitor\n\nDie 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr Platz kommen geschätzte Restzeit, Druckdatei, Schicht und Temperaturen hinzu. Die Ganzseitenansicht bietet Platz für das Bett, vier Druckköpfe und den Bauraum.\n\n## Einrichtung\n\n1. Den Drucker in Home Assistant einrichten und prüfen, ob Status und Fortschritt Werte liefern. Für Creator 5 und Creator 5 Pro die [FlashForge Creator 5 Integration](https://github.com/Jabbada-x/ha-flashforge-creator5) verwenden.\n2. In Tessera unter **Plugins** den **3D-Druckmonitor** auswählen, zum Display hinzufügen und den Firmware-Bau sowie die Installation abwarten.\n3. Im Layout die Kachel **3D-Drucker** hinzufügen und die Sensoren für **Druckstatus** und **Druckfortschritt** auswählen.\n4. Die Kachel bei Bedarf vergrößern und weitere Sensoren zuweisen. Beim Creator 5 stehen Druckdatei, Restzeit, Bett und vier Druckköpfe zur Auswahl. Beim Pro kommt der Bauraum hinzu. Felder ohne passenden Sensor können leer bleiben.\n5. Für einen weiteren Drucker eine zweite Kachel mit dessen eigenen Sensoren anlegen.\n\n## Installation über GitHub oder einen lokalen Ordner\n\nUnter **Plugins** lässt sich das [GitHub-Repository](https://github.com/Jabbada-x/tessera-printer-monitor) auch per Link hinzufügen. Für eine lokale Installation diesen Ordner unter `tessera-plugins/printer_monitor/` im Home-Assistant-Konfigurationsordner ablegen und in Tessera auswählen.\n\n## Druckerkamera\n\nIn **Layout** die Einstellungen der Druckerkachel öffnen und unter **Entität** eine Kamera aus Home Assistant auswählen. Die FlashForge-Integration stellt sie in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4) als **Druckerkamera** bzw. **Printer Camera** bereit. Das Layout speichern und auf die Kachel tippen, um ein Standbild zu öffnen. Mit **Zurück** geht es wieder zur Kachel. Die Kamerazuordnung ist optional.\n\n## Andere Drucker\n\nOctoPrint liefert beispielsweise Druckerstatus, Fortschritt, Dateiname sowie aktuelle Bett- und Düsentemperaturen. Für die Restzeit lässt sich aus dem geschätzten Endzeitpunkt per Home-Assistant-Template ein Dauer-Sensor ableiten. [OctoPrint-Integration](https://www.home-assistant.io/integrations/octoprint/#sensor)\n\n| Messwert | Erwarteter Home-Assistant-Sensor |\n| --- | --- |\n| Status | Text. Bekannte Zustände werden übersetzt, weitere erscheinen im Original. |\n| Fortschritt | Zahlenwert von 0 bis 100 mit `%` oder ohne Einheit. Quellen von 0 bis 1 per Template-Sensor auf Prozent umrechnen. |\n| Restzeit | Zahlenwert in `s`, `min` oder `h`. |\n| Datei | Datei- oder Auftragsname als Text. |\n| Temperaturen | Zahlenwerte in °C, °F oder K. Die kleinen Balken haben eine gemeinsame Skala von 0 bis 300 °C. |\n| Schicht | Optionale Zahlensensoren für aktuelle Schicht und Gesamtzahl. |\n\nFehlt der Fortschritt, zeigt die Kachel einen Strich und einen leeren Balken. Die Restzeit folgt der zuletzt gemeldeten Schätzung. Tessera liefert jeder Kachel die ausgewählten Sensorwerte. Die Drucker-Zugangsdaten bleiben in der Home-Assistant-Integration.\n\nVersion 0.1.2 wurde erfolgreich auf Tessera-Displays mit 4, 7 und 10 Zoll getestet.\n\n[Validierung und Store-Veröffentlichung](VALIDATION.md)\n",
+    "en": "<a href=\"https://www.buymeacoffee.com/Jabbada\" target=\"_blank\"><img src=\"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png\" alt=\"Buy Me a Coffee\" style=\"height: 60px !important;width: 217px !important;\" ></a>\n\n# 3D Printer Monitor\n\nSee your 3D printer’s status and progress on Tessera. The 1×1 tile shows the current status, a percentage and a progress bar. As space increases, the tile can show the estimated remaining time, print file, current layer and temperatures. A full-page tile has room for the bed, four print heads and the chamber.\n\n## Set up\n\n1. In Home Assistant, add your printer and confirm that its status and progress sensors have values. For a Creator 5 or Creator 5 Pro, use the [FlashForge Creator 5 integration](https://github.com/Jabbada-x/ha-flashforge-creator5).\n2. In Tessera under **Plugins**, select **3D Printer Monitor**, add it to your display and wait for the firmware build and installation.\n3. In the layout editor, add **3D Printer** and select the printer's **Print status** and **Print progress** sensors.\n4. Enlarge the tile and select any additional sensors. For the Creator 5, assign its print file, remaining print time, bed temperature and tools 1–4. The Creator 5 Pro also has a chamber sensor. Leave unavailable options empty.\n5. To monitor another printer, add a second tile and select its own sensors.\n\n## Install from GitHub or a local folder\n\nIn **Plugins → Add with a link**, use the [plugin repository](https://github.com/Jabbada-x/tessera-printer-monitor). For a local install, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera.\n\n## Printer camera\n\nIn **Layout**, open the printer tile settings and choose a Home Assistant camera under **Entity**. The FlashForge integration exposes it as **Printer Camera** in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4). Save the layout and tap the tile to open a still image. Use **Back** to return to the tile. The camera assignment is optional.\n\n## Other printers\n\nFor example, OctoPrint exposes the current printer state, job completion percentage, file name and actual bed and nozzle temperatures. To display its estimated finish timestamp as time remaining, expose the difference as a duration sensor in Home Assistant. [OctoPrint integration](https://www.home-assistant.io/integrations/octoprint/#sensor)\n\n| Reading | Expected Home Assistant sensor |\n| --- | --- |\n| Status | Text. Common states are translated. Other states are shown as reported. |\n| Progress | Numeric 0–100 with `%` or no unit. Convert a 0–1 source to percent through a Home Assistant template sensor. |\n| Remaining time | Numeric duration in `s`, `min` or `h`. |\n| File | Text containing the file or job name. |\n| Temperatures | Numeric values in °C, °F or K. The short bars share a 0–300 °C scale. |\n| Layers | Optional numeric current and total layer sensors. |\n\nMissing progress is shown as a dash with an empty bar. The remaining time reflects the latest estimate from Home Assistant. Tessera delivers the selected sensor readings to each tile. Printer credentials stay in the Home Assistant integration.\n\n## Validation\n\nVersion 0.1.2 was tested successfully on physical 4-, 7- and 10-inch Tessera displays.\n\nSee [validation and release preparation](VALIDATION.md).\n"
    },
    "changelog": {
-    "de": "# Änderungen\n\n## 0.1.2\n\n- Schrift, Balken und Abstände passen sich ab 2×2 an die Kachelfläche an.\n\n## 0.1.1\n\n- Der Druckstatus erscheint bei ausreichend Platz größer und kräftiger.\n\n## 0.1.0\n\n- Neue Druckerkachel mit Status, Prozentanzeige und Fortschrittsbalken ab 1×1.\n- Größere Kacheln zeigen Druckdatei, Restzeit, Schicht und bis zu sechs Temperaturen.\n- Sensoren pro Kachel auswählbar für Creator 5, Creator 5 Pro und andere Drucker mit passenden Messwerten.\n",
-    "en": "# Changelog\n\n## 0.1.2\n\n- Scaled text, charts and spacing on tiles from 2×2 up to full screen.\n\n## 0.1.1\n\n- Emphasized the print status with larger, bolder type where space allows.\n\n## 0.1.0\n\n- Added a 3D printer tile with status, percentage and a progress bar at 1×1.\n- Larger layouts show the print file, remaining time, layer and up to six temperature readings.\n- Assign Home Assistant sensors per tile for Creator 5, Creator 5 Pro and other printers with compatible readings.\n"
+    "de": "# Änderungen\n\n## 0.2.0\n\n- Beim Tippen auf eine Druckerkachel mit zugewiesener Home-Assistant-Kamera öffnet sich ein Standbild.\n\n## 0.1.2\n\n- Schrift, Balken und Abstände passen sich ab 2×2 an die Kachelfläche an.\n\n## 0.1.1\n\n- Der Druckstatus erscheint bei ausreichend Platz größer und kräftiger.\n\n## 0.1.0\n\n- Neue Druckerkachel mit Status, Prozentanzeige und Fortschrittsbalken ab 1×1.\n- Größere Kacheln zeigen Druckdatei, Restzeit, Schicht und bis zu sechs Temperaturen.\n- Sensoren pro Kachel auswählbar für Creator 5, Creator 5 Pro und andere Drucker mit passenden Messwerten.\n",
+    "en": "# Changelog\n\n## 0.2.0\n\n- Tap a printer tile with a selected Home Assistant camera to open a still image.\n\n## 0.1.2\n\n- Scaled text, charts and spacing on tiles from 2×2 up to full screen.\n\n## 0.1.1\n\n- Emphasized the print status with larger, bolder type where space allows.\n\n## 0.1.0\n\n- Added a 3D printer tile with status, percentage and a progress bar at 1×1.\n- Larger layouts show the print file, remaining time, layer and up to six temperature readings.\n- Assign Home Assistant sensors per tile for Creator 5, Creator 5 Pro and other printers with compatible readings.\n"
    },
    "image": "store.png"
   },
