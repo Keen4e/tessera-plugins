@@ -22,8 +22,10 @@ On the screensaver **Clock** puts the time and the date small in a corner.
 
 ## Good to know
 
-- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. A PNG or an iPhone's HEIC is passed over.
-- Photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large
+- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. It cannot show a PNG or an
+  iPhone's HEIC: the screen names such a file for ten seconds and goes on with the others. An iPhone takes JPEG from now
+  on with Settings > Camera > Formats > Most Compatible.
+- JPEG photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large
   photo takes a few seconds to prepare; the one before it stays until then.
 - The card is only read. Nothing on it is ever changed, deleted or formatted.
 - At most 2000 photos of a folder take part.

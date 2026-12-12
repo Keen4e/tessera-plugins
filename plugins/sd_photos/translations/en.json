@@ -6,10 +6,12 @@
     "loading": "Photo on its way",
     "no_card": "Put an SD card with photos in the screen",
     "no_folder": "This folder is not on the SD card",
-    "no_photos": "No JPEG photos in this folder",
+    "no_photos": "No photos in this folder",
     "unreadable": "This SD card cannot be read. Format it as exFAT or FAT32",
     "no_slot": "This screen has no SD card slot",
-    "no_pictures": "This screen shows no pictures"
+    "no_pictures": "This screen shows no pictures",
+    "left_out": "{file} not supported. Use JPEG",
+    "left_out_more": "{file} +{n} not supported. Use JPEG"
   },
   "app": {
     "name": "SD photos",

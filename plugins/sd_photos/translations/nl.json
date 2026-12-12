@@ -6,10 +6,12 @@
     "loading": "Foto komt eraan",
     "no_card": "Stop een SD-kaart met foto's in het scherm",
     "no_folder": "Deze map staat niet op de SD-kaart",
-    "no_photos": "Geen JPEG-foto's in deze map",
+    "no_photos": "Geen foto's in deze map",
     "unreadable": "Deze SD-kaart is niet te lezen. Formatteer hem als exFAT of FAT32",
     "no_slot": "Dit scherm heeft geen SD-kaartslot",
-    "no_pictures": "Dit scherm toont geen foto's"
+    "no_pictures": "Dit scherm toont geen foto's",
+    "left_out": "{file} niet ondersteund. Gebruik JPEG",
+    "left_out_more": "{file} +{n} niet ondersteund. Gebruik JPEG"
   },
   "app": {
     "name": "SD-foto's",

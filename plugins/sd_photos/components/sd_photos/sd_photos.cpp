@@ -15,13 +15,15 @@ namespace sd = tessera::sd;
 //
 // Once a second it looks at the card. With a card in, the folder is listed once (the folders below it too), and each
 // photo stands for as long as the person chose, counted from the moment it is on the glass: reading and decoding one of
-// a phone takes a few seconds, and the photo before it stays until then. A file that is no photo the screen can read is
-// passed over. Without photos a line of words says what is wrong.
+// a phone takes a few seconds, and the photo before it stays until then. A picture the screen cannot show (an iPhone's
+// HEIC, a PNG, a damaged JPEG) is left out, and said once by its name over the photos. Without photos a line of words says
+// what is wrong.
 class Frame {
  public:
   explicit Frame(const tessera::Plugin *plugin) : plugin_(plugin) {}
 
-  void make(lv_obj_t *parent, int width, int height, int corner, JsonObjectConst options) {
+  // `note_high`: what is left out is said at the top instead of the bottom (a clock stands there).
+  void make(lv_obj_t *parent, int width, int height, int corner, bool note_high, JsonObjectConst options) {
     folder_ = options["folder"] | "/";
     if (folder_.empty() || folder_[0] != '/') folder_ = "/" + folder_;
     while (folder_.size() > 1 && folder_.back() == '/') folder_.pop_back();
@@ -40,6 +42,15 @@ class Frame {
     lv_obj_set_size(place_, width, height);
     lv_obj_set_pos(place_, 0, 0);
     if (corner >= 0) lv_obj_set_style_radius(place_, corner, 0);
+    // What is left out, over the photo on a shade that keeps it readable: made after the photo, so it lies over it.
+    width_ = width;
+    height_ = height;
+    note_high_ = note_high;
+    note_ = ui::block(parent, theme::CAMERA_PAGE);
+    lv_obj_set_style_bg_opa(note_, LV_OPA_70, 0);
+    lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    note_words_ = ui::text(note_, Font::BODY, theme::CAMERA_INK);
+    lv_obj_set_style_text_align(note_words_, LV_TEXT_ALIGN_CENTER, 0);
   }
 
   // Once a second.
@@ -49,47 +60,107 @@ class Frame {
     if (card != sd::Card::READY) {
       // Another card, or the same one again: its folder is read anew.
       listed_ = false;
+      hide_note();
       if (card == sd::Card::STARTING) return say("loading");
       ui::set_picture(place_, "");
       return say(card == sd::Card::UNREADABLE ? "unreadable" : card == sd::Card::EMPTY ? "no_card" : "no_slot");
     }
     if (!listed_) {
       listed_ = true;
-      folder_of_.open(folder_, {"jpg", "jpeg"}, true, [this](bool ok) { this->list(ok); });
+      folder_of_.open(folder_, {"jpg", "jpeg", "heic", "heif", "png", "webp", "avif", "gif", "bmp", "tif", "tiff", "dng"}, true, [this](bool ok) { this->list(ok); });
       return;
     }
     const uint32_t now = millis();
-    if (shown_at_ && now - shown_at_ >= static_cast<uint32_t>(seconds_) * 1000 && folder_of_.entries().size() > 1) next();
+    if (noted_at_ && now - noted_at_ >= NOTE_MS) hide_note();
+    if (shown_at_ && now - shown_at_ >= static_cast<uint32_t>(seconds_) * 1000 && order_.size() > 1) next();
   }
 
   void came(tessera::PictureState state) {
     if (state == tessera::PictureState::SHOWN) {
       const uint32_t now = millis();
       shown_at_ = now ? now : 1;
-      passed_ = 0;
-      return say(nullptr);
+      say(nullptr);
+      return note();
     }
-    // Not a photo this screen reads: the next one, until each had its turn.
-    if (sd::card() != sd::Card::READY || folder_of_.entries().empty()) return;
-    if (++passed_ >= folder_of_.entries().size()) return say("no_photos");
-    next();
+    if (sd::card() != sd::Card::READY || at_ >= order_.size()) return;
+    // A JPEG the screen cannot read after all: left out from now on, and the next one takes its turn.
+    leave_out(order_[at_]);
+    order_.erase(order_.begin() + at_);
+    if (at_ >= order_.size()) {
+      at_ = 0;
+      shuffle();
+    }
+    if (order_.empty()) return nothing();
+    show();
   }
 
   void theme() { ui::set_color(words_, theme::MUTED); }
 
  private:
+  static constexpr uint32_t NOTE_MS = 10000;
+  static bool jpeg(const tessera::Text &name) {
+    const size_t dot = name.rfind('.');
+    const char kind = dot == tessera::Text::npos || dot + 1 >= name.size() ? 0 : name[dot + 1];
+    return kind == 'j' || kind == 'J';  // of the kinds the folder was asked for, only a JPEG starts so
+  }
   void list(bool ok) {
     at_ = 0;
-    passed_ = 0;
     shown_at_ = 0;
+    left_out_ = 0;
+    left_out_name_.clear();
     order_.clear();
     if (!ok) return say("no_folder");
-    const size_t count = folder_of_.entries().size();
-    if (!count) return say("no_photos");
-    for (size_t i = 0; i < count; ++i) order_.push_back(static_cast<uint16_t>(i));
+    const auto &files = folder_of_.entries();
+    for (size_t i = 0; i < files.size(); ++i) {
+      if (jpeg(files[i].name)) order_.push_back(static_cast<uint16_t>(i));
+      else leave_out(i);
+    }
+    if (order_.empty()) return nothing();
     shuffle();
     say("loading");
     show();
+  }
+  // One more picture the screen cannot show. The first keeps its name, without the folders before it.
+  void leave_out(size_t file) {
+    if (!left_out_++) {
+      const std::string name = roomy::plain(folder_of_.entries()[file].name);
+      left_out_name_ = name.substr(name.rfind('/') + 1);
+    }
+    untold_ = true;
+  }
+  std::string left_out_text() const {
+    const std::string text = left_out_ == 1 ? std::string(plugin_->text("left_out"))
+                                            : tessera::format(plugin_->text("left_out_more"), static_cast<long>(left_out_ - 1));
+    return tessera::fill(text.c_str(), "file", left_out_name_);
+  }
+  // No photo to show: what was left out, for as long as it is so, or that there is none at all.
+  void nothing() {
+    hide_note();
+    ui::set_picture(place_, "");
+    if (left_out_) ui::set_text(words_, left_out_text());
+    else say("no_photos");
+  }
+  // Said once over the photos, and again only when another one turns out to be left out.
+  void note() {
+    if (!untold_) return;
+    untold_ = false;
+    const std::string text = left_out_text();
+    const int pad = ui::mm(1), room = width_ - 2 * pad;
+    const int lines = ui::text_width(text, Font::BODY) <= room ? 1 : 2;
+    const int high = std::min(height_, lines * ui::line_height(Font::BODY) + 2 * pad);
+    lv_obj_set_size(note_, width_, high);
+    lv_obj_set_pos(note_, 0, note_high_ ? 0 : height_ - high);
+    lv_obj_set_size(note_words_, room, high - 2 * pad);
+    lv_obj_set_pos(note_words_, pad, pad);
+    ui::set_text(note_words_, text);
+    lv_obj_remove_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    const uint32_t now = millis();
+    noted_at_ = now ? now : 1;
+  }
+  void hide_note() {
+    if (!noted_at_) return;
+    noted_at_ = 0;
+    lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
   }
   // Every photo once before any comes again.
   void shuffle() {
@@ -119,9 +190,12 @@ class Frame {
   tessera::Fit fit_ = tessera::Fit::AUTO;
   sd::Folder folder_of_;                // goes with the tile: an answer on its way is then never heard
   tessera::List<uint16_t> order_;
-  size_t at_ = 0, passed_ = 0;
-  uint32_t shown_at_ = 0;
-  lv_obj_t *place_{}, *words_{};
+  size_t at_ = 0, left_out_ = 0;
+  std::string left_out_name_;
+  bool untold_ = false, note_high_ = false;
+  int width_ = 0, height_ = 0;
+  uint32_t shown_at_ = 0, noted_at_ = 0;
+  lv_obj_t *place_{}, *words_{}, *note_{}, *note_words_{};
 };
 
 // The time with the date under it, small in a corner of the glass, on a shade that keeps them readable on a bright photo.
@@ -169,7 +243,7 @@ class Clock {
 class PhotosTile : public tessera::Tile {
  public:
   explicit PhotosTile(const tessera::Plugin *plugin) : frame_(plugin) {}
-  void create(const tessera::TileContext &c) override { frame_.make(c.parent, c.width, c.height, -1, c.options); }
+  void create(const tessera::TileContext &c) override { frame_.make(c.parent, c.width, c.height, -1, false, c.options); }
   void on_tick(uint32_t) override { frame_.tick(); }
   void on_theme() override { frame_.theme(); }
   void on_picture(lv_obj_t *, tessera::PictureState state) override { frame_.came(state); }
@@ -183,8 +257,9 @@ class PhotosSaver : public tessera::Saver {
   explicit PhotosSaver(const tessera::Plugin *plugin) : frame_(plugin) {}
   // Edge to edge, so without the corners of a place on a card.
   void show(const tessera::SaverContext &c) override {
-    frame_.make(c.parent, c.width, c.height, 0, c.options);
-    clock_.make(c.parent, c.width, c.height, c.options["clock"] | "none");
+    const char *corner = c.options["clock"] | "none";
+    frame_.make(c.parent, c.width, c.height, 0, std::strncmp(corner, "bottom", 6) == 0, c.options);
+    clock_.make(c.parent, c.width, c.height, corner);
   }
   void on_tick(uint32_t epoch) override {
     frame_.tick();
