@@ -1,10 +1,10 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 11,
+  "air_quality": 12,
   "av_wall_panel_controls": 3,
   "bt_proxy": 3,
-  "buienradar": 8,
+  "buienradar": 9,
   "cinema": 2,
   "creality": 1,
   "cronotermostato": 1,
@@ -13,7 +13,7 @@
   "electricity_price": 8,
   "energidata_price": 6,
   "film_stasera": 1,
-  "flip_clock": 44,
+  "flip_clock": 45,
   "guition_relays": 10,
   "ha_task_list": 3,
   "new_music": 9,
