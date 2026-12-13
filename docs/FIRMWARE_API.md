@@ -654,7 +654,7 @@ and the place keeps what it shows until then. `on_picture` says what came: `SHOW
 `Turn` and a reflection do nothing here. The manifest's `pictures` says how many places you make, as for any picture.
 
 **One photo into the next (0.34).** `ui::dissolve(place, ms)`, once after `ui::picture`, lets every next photo come through
-the one before it in `ms` (1000 when you say nothing). The ESP32-P4 screens do it; on every other, and while a live camera is
+the one before it in `ms` (1000 when you say nothing). The ESP32-P4 screens and the 4-inch Guition (ESP32-S3) do it; on every other, and while a live camera is
 on the glass, the photo changes at once. What lies over the place in the same parent, a clock or a line of words, goes
 along. Something new that comes over the photo ends it there, so wait with words of your own until it is over.
 
@@ -1261,7 +1261,7 @@ brought:
 | 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 | 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
 | 0.33 | The SD card in the screen: `tessera::sd` (`card()`, `Folder`, `File`, `address()`), the address `sd:/...` for `ui::set_picture`, the feature `sd_card`, and a screensaver step of its own with `when: always` and neither `data` nor `domains`. `tools/check.py` refuses `tessera::sd` in a plugin of an older `api`. |
-| 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens and the 4-inch Guition. `tools/check.py` refuses it in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").
