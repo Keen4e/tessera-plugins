@@ -1,7 +1,7 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 12,
+  "air_quality": 13,
   "av_wall_panel_controls": 3,
   "bt_proxy": 3,
   "buienradar": 9,
@@ -17,7 +17,7 @@
   "guition_relays": 10,
   "ha_task_list": 3,
   "new_music": 9,
-  "ora": 21,
+  "ora": 23,
   "ov_departures": 5,
   "photo_clock": 2,
   "photo_slideshow": 7,
@@ -26,7 +26,7 @@
   "pollen": 4,
   "pomodoro": 1,
   "pv_overview": 1,
-  "radio": 1,
+  "radio": 2,
   "scmt": 3,
   "screen_camera": 27,
   "select_buttons": 4,

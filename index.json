@@ -1,7 +1,7 @@
 {
  "format": 1,
- "generated": "2026-12-12T15:51:35Z",
- "plugin_api": "0.33",
+ "generated": "2026-12-13T09:49:37Z",
+ "plugin_api": "0.34",
  "blocked": [],
  "featured": [
   "ov_departures",
@@ -3432,14 +3432,14 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "0.1.2",
-    "sha": "7a9845bebbc87d305961516bca17c568956a3cd1",
-    "date": "2026-12-12"
+    "version": "0.2.0",
+    "sha": "0dd6d4ac3a8028f2b7bcf9bd5aafbe57568b2ecf",
+    "date": "2026-12-13"
    },
    "manifest": {
     "id": "sd_photos",
-    "version": "0.1.2",
-    "api": "0.33",
+    "version": "0.2.0",
+    "api": "0.34",
     "icon": "image",
     "maintainer": "MaxGramser",
     "license": "MIT",
@@ -3522,6 +3522,23 @@
           "label": "fit_contain"
          }
         ]
+       },
+       {
+        "id": "change",
+        "kind": "choice",
+        "label": "change",
+        "hint": "change_hint",
+        "default": "dissolve",
+        "choices": [
+         {
+          "value": "dissolve",
+          "label": "change_dissolve"
+         },
+         {
+          "value": "cut",
+          "label": "change_cut"
+         }
+        ]
        }
       ]
      }
@@ -3588,6 +3605,23 @@
          {
           "value": "contain",
           "label": "fit_contain"
+         }
+        ]
+       },
+       {
+        "id": "change",
+        "kind": "choice",
+        "label": "change",
+        "hint": "change_hint",
+        "default": "dissolve",
+        "choices": [
+         {
+          "value": "dissolve",
+          "label": "change_dissolve"
+         },
+         {
+          "value": "cut",
+          "label": "change_cut"
          }
         ]
        },
@@ -3666,7 +3700,11 @@
       "bottom_left": "Bottom left",
       "bottom_right": "Bottom right",
       "top_left": "Top left",
-      "top_right": "Top right"
+      "top_right": "Top right",
+      "change": "Next photo",
+      "change_hint": "Dissolve lets a photo turn softly into the next, on screens that can (the ESP32-P4 screens and the 4-inch Guition).",
+      "change_dissolve": "Dissolve",
+      "change_cut": "At once"
      }
     },
     "nl": {
@@ -3710,15 +3748,19 @@
       "bottom_left": "Linksonder",
       "bottom_right": "Rechtsonder",
       "top_left": "Linksboven",
-      "top_right": "Rechtsboven"
+      "top_right": "Rechtsboven",
+      "change": "Volgende foto",
+      "change_hint": "Vloeiend laat een foto zacht overgaan in de volgende, op schermen die dat kunnen (de ESP32-P4-schermen en de 4-inch Guition).",
+      "change_dissolve": "Vloeiend",
+      "change_cut": "Direct"
      }
     }
    },
    "readme": {
-    "en": "# SD photos\n\nA photo frame that needs no network. Put a microSD card with photos in the screen, and it shows them one after the\nother, on a tile or over the whole glass as the screensaver. The photos stay on the card: they go to no server, not\neven to Home Assistant.\n\nIt is an example too: the smallest plugin that reads the SD card\n([docs/FIRMWARE_API.md](../../docs/FIRMWARE_API.md), \"The SD card\").\n\n## Set up\n\n1. Copy your photos to a microSD card. Any card as you buy it will do (FAT32 or exFAT).\n2. Put the card in the screen.\n3. Add the plugin to the screen in Tessera. The screen builds once.\n4. Place the **SD photos** tile on a page, or add **SD photos** to the screensaver with **Add from plugins**.\n\n**Crop** says how a photo meets its place. **Automatic** fills it when the photo is about its shape, and shows the\nwhole photo when it is not (a tall photo on a wide screen). **Always fill** crops every photo, **Never crop** none.\nOn the screensaver **Clock** puts the time and the date small in a corner.\n\n**Folder** is the folder on the card, such as `/Holiday`; `/` takes the whole card. Folders inside it count too.\n\n## Good to know\n\n- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. It cannot show a PNG or an\n  iPhone's HEIC: the screen names such a file for ten seconds and goes on with the others. An iPhone takes JPEG from now\n  on with Settings > Camera > Formats > Most Compatible.\n- JPEG photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large\n  photo takes a few seconds to prepare; the one before it stays until then.\n- The card is only read. Nothing on it is ever changed, deleted or formatted.\n- At most 2000 photos of a folder take part.\n\n## Privacy\n\nThe photos are read by the screen itself and never leave it. The plugin uses no network.\n"
+    "en": "# SD photos\n\nA photo frame that needs no network. Put a microSD card with photos in the screen, and it shows them one after the\nother, on a tile or over the whole glass as the screensaver. The photos stay on the card: they go to no server, not\neven to Home Assistant.\n\nIt is an example too: the smallest plugin that reads the SD card\n([docs/FIRMWARE_API.md](../../docs/FIRMWARE_API.md), \"The SD card\").\n\n## Set up\n\n1. Copy your photos to a microSD card. Any card as you buy it will do (FAT32 or exFAT).\n2. Put the card in the screen.\n3. Add the plugin to the screen in Tessera. The screen builds once.\n4. Place the **SD photos** tile on a page, or add **SD photos** to the screensaver with **Add from plugins**.\n\n**Crop** says how a photo meets its place. **Automatic** fills it when the photo is about its shape, and shows the\nwhole photo when it is not (a tall photo on a wide screen). **Always fill** crops every photo, **Never crop** none.\n**Next photo** lets a photo dissolve softly into the next, or changes it at once.\nOn the screensaver **Clock** puts the time and the date small in a corner.\n\n**Folder** is the folder on the card, such as `/Holiday`; `/` takes the whole card. Folders inside it count too.\n\n## Good to know\n\n- It reads JPEG photos (`.jpg`, `.jpeg`), from a phone, a camera or the web. It cannot show a PNG or an\n  iPhone's HEIC: the screen names such a file for ten seconds and goes on with the others. An iPhone takes JPEG from now\n  on with Settings > Camera > Formats > Most Compatible.\n- JPEG photos from a phone or a camera can stay as they are: the screen scales them and turns them the right way up. A large\n  photo takes a few seconds to prepare; the one before it stays until then.\n- The card is only read. Nothing on it is ever changed, deleted or formatted.\n- At most 2000 photos of a folder take part.\n\n## Privacy\n\nThe photos are read by the screen itself and never leave it. The plugin uses no network.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.1.2\n- A picture the screen cannot show (an iPhone's HEIC, a PNG, a damaged JPEG) is named on the screen for ten seconds, with how\n  many more there are, instead of being passed over in silence. When nothing else is in the folder, the words stay.\n\n## 0.1.1\n- The tile and the screensaver say that the first photo is on its way, instead of staying empty for a few seconds.\n\n## 0.1.0\n- First version: the photos of a folder on the SD card in the screen, on a tile or as the screensaver. Needs a screen\n  with plugin API 0.33 and an SD card slot that Tessera drives.\n"
+    "en": "# Changelog\n\n## 0.2.0\n- A photo dissolves softly into the next, on a tile and as the screensaver. **Next photo** set to **At once** changes it as\n  before. Needs a screen with plugin API 0.34; the ESP32-P4 screens and the 4-inch Guition dissolve, others change at once.\n- With the order on Shuffled the photos could stop at one for good: when a new round began with the photo that stood there.\n\n## 0.1.2\n- A picture the screen cannot show (an iPhone's HEIC, a PNG, a damaged JPEG) is named on the screen for ten seconds, with how\n  many more there are, instead of being passed over in silence. When nothing else is in the folder, the words stay.\n\n## 0.1.1\n- The tile and the screensaver say that the first photo is on its way, instead of staying empty for a few seconds.\n\n## 0.1.0\n- First version: the photos of a folder on the SD card in the screen, on a tile or as the screensaver. Needs a screen\n  with plugin API 0.33 and an SD card slot that Tessera drives.\n"
    },
    "image": "store.png"
   },
