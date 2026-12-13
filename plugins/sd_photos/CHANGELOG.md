@@ -2,7 +2,7 @@
 
 ## 0.2.0
 - A photo dissolves softly into the next, on a tile and as the screensaver. **Next photo** set to **At once** changes it as
-  before. Needs a screen with plugin API 0.34; only the ESP32-P4 screens dissolve.
+  before. Needs a screen with plugin API 0.34; the ESP32-P4 screens and the 4-inch Guition dissolve, others change at once.
 - With the order on Shuffled the photos could stop at one for good: when a new round began with the photo that stood there.
 
 ## 0.1.2

@@ -41,7 +41,7 @@
     "top_left": "Linksboven",
     "top_right": "Rechtsboven",
     "change": "Volgende foto",
-    "change_hint": "Vloeiend laat een foto zacht overgaan in de volgende, op schermen die dat kunnen (de ESP32-P4-schermen).",
+    "change_hint": "Vloeiend laat een foto zacht overgaan in de volgende, op schermen die dat kunnen (de ESP32-P4-schermen en de 4-inch Guition).",
     "change_dissolve": "Vloeiend",
     "change_cut": "Direct"
   }
