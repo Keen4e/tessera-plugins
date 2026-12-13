@@ -837,7 +837,7 @@ tessera::show_popup(this, []() { return new Asked(); });
 | `on_interval(now_ms)`, `on_tick(epoch)`, `on_theme()` | Every 250 ms (words that come one by one), once a second, and when the look changes. |
 | `on_tap()` | A tap on the card, through the touch filter; `tap_point()` in the room's pixels. |
 | `on_state(data)` (0.31) | The data of the tile it was shown from, or of the card's tile: right after `open()` and whenever it changed, also by a wish. Nothing for a popup shown from elsewhere (`on_message`, `on_interval`). |
-| `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, an alert, another plugin's popup. The last call before it is deleted. |
+| `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, another plugin's popup. The last call before it is deleted. An alert, a call, a doorbell's ring and an alarm's keypad do not end it (firmware 0.78.0; before, an alert did): it waits under them, hidden, with its moments running on, and is there again after them. |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` | A part that pulses (`Motion::PULSE`, its opacity), spins (`SPIN`, around its middle) or ripples (`RIPPLE`, growing by half while it fades), again and again, until `still` or until it is deleted. A delay makes parts move one after another. |
 
 Rules of a popup:
