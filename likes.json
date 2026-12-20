@@ -1,7 +1,7 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 14,
+  "air_quality": 15,
   "av_wall_panel_controls": 4,
   "bt_proxy": 4,
   "buienradar": 12,
@@ -42,7 +42,7 @@
   "tankerkoenig": 6,
   "tap_sound": 3,
   "thermo_dial": 20,
-  "timers": 12,
+  "timers": 13,
   "toothbrush": 5,
   "utility_stats": 1,
   "vinyl_deck": 5,
