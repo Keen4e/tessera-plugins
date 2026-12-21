@@ -23,7 +23,7 @@
    "likes": 4,
    "rating": 4.8,
    "ratings": 28,
-   "homes": 34
+   "homes": 35
   },
   "buienradar": {
    "likes": 12,
@@ -47,7 +47,7 @@
    "likes": 1,
    "rating": null,
    "ratings": 1,
-   "homes": 10
+   "homes": 11
   },
   "creality": {
    "likes": 1,
@@ -75,8 +75,8 @@
   },
   "electricity_price": {
    "likes": 9,
-   "rating": 4.5,
-   "ratings": 26,
+   "rating": 4.6,
+   "ratings": 27,
    "homes": 24
   },
   "energidata_price": {
@@ -101,13 +101,13 @@
    "likes": 50,
    "rating": 4.6,
    "ratings": 216,
-   "homes": 123
+   "homes": 125
   },
   "guition_relays": {
    "likes": 11,
    "rating": 5,
    "ratings": 60,
-   "homes": 35
+   "homes": 36
   },
   "ha_task_list": {
    "likes": 5,
@@ -136,8 +136,8 @@
   "ora": {
    "likes": 26,
    "rating": 4.8,
-   "ratings": 73,
-   "homes": 101
+   "ratings": 74,
+   "homes": 102
   },
   "ov_departures": {
    "likes": 5,
@@ -173,7 +173,7 @@
    "likes": 11,
    "rating": 4.4,
    "ratings": 58,
-   "homes": 43
+   "homes": 44
   },
   "pollen": {
    "likes": 4,
@@ -190,8 +190,8 @@
   "power_origin": {
    "likes": 0,
    "rating": null,
-   "ratings": 1,
-   "homes": 9
+   "ratings": 2,
+   "homes": 10
   },
   "printer_monitor": {
    "likes": 1,
@@ -305,13 +305,13 @@
    "likes": 24,
    "rating": 4.6,
    "ratings": 101,
-   "homes": 70
+   "homes": 71
   },
   "waste_overview": {
    "likes": 11,
    "rating": 4.6,
    "ratings": 61,
-   "homes": 38
+   "homes": 39
   },
   "waze_traveltime": {
    "likes": 8,
@@ -335,7 +335,7 @@
    "likes": 4,
    "rating": 4.7,
    "ratings": 30,
-   "homes": 25
+   "homes": 24
   }
  }
 }
