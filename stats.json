@@ -27,9 +27,9 @@
   },
   "buienradar": {
    "likes": 12,
-   "rating": 4.1,
-   "ratings": 57,
-   "homes": 48
+   "rating": 4.2,
+   "ratings": 58,
+   "homes": 49
   },
   "cinema": {
    "likes": 2,
@@ -64,14 +64,14 @@
   "custom_card": {
    "likes": 41,
    "rating": 4.7,
-   "ratings": 155,
-   "homes": 125
+   "ratings": 157,
+   "homes": 126
   },
   "dwd_rain": {
    "likes": 8,
    "rating": 4.2,
    "ratings": 49,
-   "homes": 35
+   "homes": 36
   },
   "electricity_price": {
    "likes": 9,
@@ -83,7 +83,7 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 6,
-   "homes": 11
+   "homes": 12
   },
   "energy_flow_plus": {
    "likes": 2,
@@ -191,7 +191,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 2,
-   "homes": 10
+   "homes": 11
   },
   "printer_monitor": {
    "likes": 1,
@@ -305,7 +305,7 @@
    "likes": 24,
    "rating": 4.6,
    "ratings": 101,
-   "homes": 71
+   "homes": 72
   },
   "waste_overview": {
    "likes": 11,
