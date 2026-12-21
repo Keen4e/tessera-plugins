@@ -3,16 +3,22 @@
 // the drum. The drum does what the real one does: a heap while it weighs, laundry that tumbles through soapy water,
 // more and clear water while it rinses, laundry pressed against the wall with streaks of speed while it spins. The ring
 // around the door is how far the wash is. Colours are theme roles, mixed with the ground the machine stands on.
+//
+// While the drum turns, its door is a picture of its own that lies over the machine (picture.h), on a screen that shows
+// pictures: a step is then that picture alone, light enough for up to thirty a second. The shapes are drawn by the same
+// code either way; `picture_` says where they go.
 #include <algorithm>
 #include <cmath>
 #include "esphome/components/smart_display/plugin_api.h"
+#include "picture.h"
 #include "wash.h"
 
 namespace esphome::samsung_washer {
 
 namespace ui = tessera::ui;
 
-// What the machine stands on: a tile's card (which the tile may colour), a panel of the plugin's card, or a popup.
+// What the machine stands on: a tile's card, a panel of the plugin's card, or a popup. On a tile's card of a colour of its
+// own (done is green) the machine keeps the white of an ordinary one.
 enum class Place : uint8_t { TILE, CARD, POPUP };
 inline lv_color_t ground_of(Place place) {
   return place == Place::TILE ? ui::card_color() : ui::color(place == Place::CARD ? theme::CARD : theme::RAISED);
@@ -35,28 +41,68 @@ struct Machine {
     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_event_cb(obj, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->draw(e); },
                         LV_EVENT_DRAW_MAIN, this);
+    door_ = lv_obj_create(obj);
+    lv_obj_remove_style_all(door_);
+    lv_obj_remove_flag(door_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_remove_flag(door_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(door_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_event_cb(door_, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->show_door(e); },
+                        LV_EVENT_DRAW_MAIN, this);
+    lv_obj_add_event_cb(door_, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->covers(e); },
+                        LV_EVENT_COVER_CHECK, this);
   }
   bool turning() const { return !paused && !away && phase != Phase::OFF && phase != Phase::DONE && phase != Phase::DELAYED && phase != Phase::FROST; }
   void show(const Wash &w, float progress_) {
     if (phase == w.phase && paused == w.paused && away == w.away && std::fabs(progress - progress_) < 0.004f) return;
     phase = w.phase, paused = w.paused, away = w.away, progress = progress_;
+    again();
+  }
+  // All of it is drawn again: another look, another state.
+  void again() {
+    fresh_ = false;
+    if (!turning()) stop();
     lv_obj_invalidate(obj);
   }
   // Whether anything of it moves: a paused machine, and one that waits for its time, only blink on their display.
   bool moving() const { return !away && phase != Phase::OFF && phase != Phase::DONE && phase != Phase::FROST; }
-  // Time goes on by so many seconds: the drum turns as fast as this phase does, and only what moved is drawn again.
-  void step(float seconds) {
+  // Whether something lies over it: an open card, a popup, a screensaver. What takes touches there says so.
+  bool covered() const {
+    lv_area_t a;
+    lv_obj_get_coords(obj, &a);
+    lv_point_t middle{(a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2};
+    lv_obj_t *root = lv_obj_get_screen(obj);
+    for (lv_obj_t *layer : {lv_layer_sys(), lv_layer_top(), root}) {
+      lv_obj_t *there = lv_indev_search_obj(layer, &middle);
+      if (!there) continue;
+      if (layer != root && there == layer) continue;   // the layer itself, with nothing of its own there
+      for (const lv_obj_t *o = obj; o; o = lv_obj_get_parent(o))
+        if (o == there) return false;
+      return true;
+    }
+    return false;
+  }
+  // Whether its drum turns as a picture, light enough for many steps a second.
+  bool light() const { return !pixels_.empty(); }
+  // Time goes on by so many seconds: the drum turns as fast as this phase does, and only what moved is drawn again. `once`:
+  // no next step follows soon, so it is not worth a picture.
+  void step(float seconds, bool once = false) {
     if (!moving()) return;
+    const int lamp = display_step();
+    const bool shook = shakes();
     clock = std::fmod(clock + seconds, 3600.0f);
-    if (body) again(display_area());
+    if (body && lamp != display_step()) again(display_area());
     if (!turning()) return;
     const float speed = phase == Phase::SPIN ? 100 : phase == Phase::WEIGH || phase == Phase::DRAIN ? 12 : phase == Phase::RINSE ? 30 : 38;
     turn = std::fmod(turn + speed * seconds, 360.0f);
     const float w = lv_obj_get_width(obj), h = lv_obj_get_height(obj);
     const Door d = door(w, h);
-    const float r = d.r * 0.80f;
-    again({d.x - r, d.y - r, 2 * r, 2 * r});
-    if (body && phase == Phase::SPIN) {   // the lines at its sides that say it shakes
+    if (!once && paint_door(d)) {
+      lv_obj_invalidate(door_);
+    } else {
+      const float r = d.r * 0.80f;
+      again({d.x - r, d.y - r, 2 * r, 2 * r});
+    }
+    if (body && phase == Phase::SPIN && shook != shakes()) {   // the lines at its sides that say it shakes
       const float bw = body_w(w, h), bh = bw * 1.14f, side = (w - bw) / 2;
       again({0, d.y - bh * 0.25f, side - 1, bh * 0.4f});
       again({w - side + 1, d.y - bh * 0.25f, side - 1, bh * 0.4f});
@@ -73,8 +119,91 @@ struct Machine {
   // The machine's own width in a box: at each side it leaves room for the lines that say it shakes.
   static float body_w(float w, float h) { return std::min(w * 0.86f, h / 1.17f); }
 
+  // The drum stands: the machine draws its door itself again, and the picture's memory goes.
+  void stop() {
+    if (pixels_.empty()) return;
+    lv_obj_add_flag(door_, LV_OBJ_FLAG_HIDDEN);
+    tessera::List<uint16_t>().swap(pixels_);
+    tessera::List<float>().swap(line_);
+    side_ = 0;
+  }
+
  private:
   struct Box { float x, y, w, h; };
+  // The door as a picture, while the drum turns: its pixels, room for one row of the water's line, and its own object
+  // over the machine. Where the machine has its body the picture holds the whole door, corners and all, so LVGL draws
+  // nothing under it; a door alone stands on a card that may be see-through, so there it is the round of the glass.
+  tessera::List<uint16_t> pixels_;
+  tessera::List<float> line_;
+  lv_obj_t *door_{};
+  lv_image_dsc_t image_{};
+  int side_ = 0;
+  Door inner_{};          // the door in the picture's own pixels
+  bool fresh_ = false;    // its ring and its rim are those of now
+  Picture *picture_{};    // what the shapes below go to: the picture, or LVGL's layer when there is none
+
+  // The door's next step in its picture. False where there is none: no PSRAM, no room to speak of, or a glass that is not
+  // RGB565 (the editor's canvas), where the picture's colours would not be those around it to the bit.
+  bool paint_door(const Door &d) {
+    if (!ui::pictures() || d.r < 8 || lv_color_format_get_size(lv_display_get_color_format(lv_obj_get_display(obj))) != 2) return false;
+    const float reach = body ? d.r + 1 : d.r * RIM - 1;
+    const int x = static_cast<int>(std::floor(d.x - reach)), y = static_cast<int>(std::floor(d.y - reach));
+    const int side = std::max(static_cast<int>(std::ceil(d.x + reach)) - x, static_cast<int>(std::ceil(d.y + reach)) - y);
+    if (side != side_ || pixels_.empty()) {
+      pixels_.resize(static_cast<size_t>(side) * side), line_.resize(side);
+      side_ = side, fresh_ = false;
+      image_.header.magic = LV_IMAGE_HEADER_MAGIC;
+      image_.header.cf = LV_COLOR_FORMAT_RGB565;
+      image_.header.w = image_.header.h = side;
+      image_.header.stride = side * 2;
+      image_.data_size = pixels_.size() * 2;
+      image_.data = reinterpret_cast<const uint8_t *>(pixels_.data());
+      lv_obj_set_pos(door_, x, y);
+      lv_obj_set_size(door_, side, side);
+      lv_obj_remove_flag(door_, LV_OBJ_FLAG_HIDDEN);
+    }
+    inner_ = {d.x - x, d.y - y, d.r};
+    Picture picture(pixels_.data(), side, side);
+    picture_ = &picture;
+    ox_ = oy_ = 0;
+    const lv_color_t behind = behind_door(), rim = rim_of(behind);
+    if (!fresh_) {
+      picture.fill(lv_color_to_u16(body ? behind : rim));
+      if (body) ring(inner_, behind);
+      disc(inner_.x, inner_.y, inner_.r * RIM, rim);
+      fresh_ = true;
+    }
+    disc(inner_.x, inner_.y, inner_.r * GLASS + 1.5f, rim);   // the last step's edge
+    drum({inner_.x, inner_.y, inner_.r * GLASS});
+    picture_ = nullptr;
+    return true;
+  }
+  void show_door(lv_event_t *e) {
+    if (pixels_.empty()) return;
+    if (!fresh_) paint_door(door(lv_obj_get_width(obj), lv_obj_get_height(obj)));   // another look since its last step
+    lv_draw_image_dsc_t d;
+    lv_draw_image_dsc_init(&d);
+    d.src = &image_;
+    if (!body) d.clip_radius = LV_RADIUS_CIRCLE;
+    lv_area_t a;
+    lv_obj_get_coords(door_, &a);
+    lv_draw_image(lv_event_get_layer(e), &d, &a);
+  }
+  void covers(lv_event_t *e) {
+    if (!body || pixels_.empty()) return;
+    lv_area_t a;
+    lv_obj_get_coords(door_, &a);
+    const lv_area_t *asked = lv_event_get_cover_area(e);
+    if (asked->x1 >= a.x1 && asked->y1 >= a.y1 && asked->x2 <= a.x2 && asked->y2 <= a.y2) lv_event_set_cover_res(e, LV_COVER_RES_COVER);
+  }
+
+  static constexpr float GLASS = 0.76f, RIM = 0.845f;   // of the door's radius: its glass, and the rim around that
+  lv_color_t ground() const { return ui::color(place == Place::POPUP ? theme::RAISED : theme::CARD); }
+  lv_color_t behind_door() const { return body ? lv_color_mix(ui::color(theme::INK), ground(), 16) : ground(); }
+  static lv_color_t rim_of(lv_color_t behind) { return lv_color_mix(ui::color(theme::INK), behind, 88); }
+  // The light on the display that is lit: it changes a few times in a loop, and only then the display is drawn again.
+  int display_step() const { return paused ? loop(2) < 0.6f : static_cast<int>(loop(phase == Phase::DELAYED ? 4 : 2) * 4); }
+  bool shakes() const { return loop(0.5f) < 0.5f; }
   Box display_area() const {
     const float w = lv_obj_get_width(obj), h = lv_obj_get_height(obj), bw = body_w(w, h), bh = bw * 1.14f, ph = bh * 0.165f;
     return {(w - bw) / 2 + bw * 0.62f, (h - bh) / 2 + ph * 0.24f, bw * 0.31f, ph * 0.52f};
@@ -104,8 +233,12 @@ struct Machine {
     a.x2 = std::max<int32_t>(a.x1, lroundf(ox_ + x + w) - 1), a.y2 = std::max<int32_t>(a.y1, lroundf(oy_ + y + h) - 1);
     lv_draw_rect(layer_, &d, &a);
   }
-  void disc(float cx, float cy, float r, lv_color_t c, lv_opa_t opa = LV_OPA_COVER) { rect(cx - r, cy - r, 2 * r, 2 * r, LV_RADIUS_CIRCLE, c, opa); }
+  void disc(float cx, float cy, float r, lv_color_t c, lv_opa_t opa = LV_OPA_COVER) {
+    if (picture_) return picture_->disc(cx, cy, r, lv_color_to_u16(c), opa);
+    rect(cx - r, cy - r, 2 * r, 2 * r, LV_RADIUS_CIRCLE, c, opa);
+  }
   void arc(float cx, float cy, float r, float width, float from, float to, lv_color_t c, lv_opa_t opa = LV_OPA_COVER, bool round = true) {
+    if (picture_) return picture_->arc(cx, cy, r, std::max(1.0f, width), from, to, lv_color_to_u16(c), opa, round);
     lv_draw_arc_dsc_t d;
     lv_draw_arc_dsc_init(&d);
     d.center.x = lroundf(ox_ + cx), d.center.y = lroundf(oy_ + cy);
@@ -118,6 +251,7 @@ struct Machine {
     lv_draw_arc(layer_, &d);
   }
   void line(float x1, float y1, float x2, float y2, float width, lv_color_t c, lv_opa_t opa = LV_OPA_COVER) {
+    if (picture_) return picture_->line(x1, y1, x2, y2, std::max(1.0f, width), lv_color_to_u16(c), opa);
     lv_draw_line_dsc_t d;
     lv_draw_line_dsc_init(&d);
     d.p1.x = ox_ + x1, d.p1.y = oy_ + y1, d.p2.x = ox_ + x2, d.p2.y = oy_ + y2;
@@ -145,6 +279,9 @@ struct Machine {
   // Water up to `level` (in radii below the middle), with a wave on it that moves with the drum.
   void water(const Door &g, float level, float wave, lv_color_t c, lv_opa_t opa, float shift) {
     const float r = g.r * 0.995f;
+    if (picture_)
+      return picture_->below(g.x, g.y, r, line_.data(), [&](float x) { return (level + wave * std::sin(x / g.r * 4.2f + rad(turn * 2 + shift))) * g.r; },
+                             lv_color_to_u16(c), opa);
     const int step = std::max(2, static_cast<int>(g.r / 45));
     lv_draw_rect_dsc_t d;
     lv_draw_rect_dsc_init(&d);
@@ -261,12 +398,10 @@ struct Machine {
     lv_obj_get_coords(obj, &a);
     ox_ = a.x1, oy_ = a.y1;
     const float w = lv_area_get_width(&a), h = lv_area_get_height(&a);
-    const lv_color_t ground = ground_of(place), ink = ui::color(theme::INK);
+    const lv_color_t ground = this->ground(), ink = ui::color(theme::INK), behind = behind_door();
     const Door d = door(w, h);
-    lv_color_t behind = ground;
     if (body) {
       const float bw = body_w(w, h), bh = bw * 1.14f, x = (w - bw) / 2, y = (h - bh) / 2, edge = std::max(1.0f, bw * 0.012f);
-      behind = lv_color_mix(ink, ground, 16);
       const lv_color_t rim = lv_color_mix(ink, ground, 62), soft = lv_color_mix(ink, ground, 40);
       rect(x + bw * 0.12f, y + bh - bw * 0.03f, bw * 0.14f, bw * 0.055f, bw * 0.02f, rim);   // its feet
       rect(x + bw * 0.74f, y + bh - bw * 0.03f, bw * 0.14f, bw * 0.055f, bw * 0.02f, rim);
@@ -280,30 +415,31 @@ struct Machine {
       const bool lit = !away && phase != Phase::OFF;
       const lv_color_t glow = lit ? ui::color(theme::INSTRUMENT_GLOW) : ui::color(theme::INSTRUMENT_LINE);
       // It runs along while the machine works, fills up while it waits for its time, and blinks while it is paused.
-      const int at = static_cast<int>(loop(phase == Phase::DELAYED ? 4 : 2) * 4);
+      const int at = display_step();
       for (int i = 0; i < 4; ++i) {
-        const bool on = !lit || phase == Phase::DONE || phase == Phase::FROST || (paused ? loop(2) < 0.6f : phase == Phase::DELAYED ? i <= at : i == at);
+        const bool on = !lit || phase == Phase::DONE || phase == Phase::FROST || (paused ? at != 0 : phase == Phase::DELAYED ? i <= at : i == at);
         rect(x + bw * (0.66f + i * 0.062f), y + ph * 0.45f, bw * 0.042f, std::max(2.0f, ph * 0.11f), bw * 0.01f, glow, on ? LV_OPA_COVER : 90);
       }
       if (phase == Phase::SPIN && turning())   // it shakes
         for (int side = -1; side <= 1; side += 2)
           for (int i = 0; i < 2; ++i) {
-            const float out = bw * (0.045f + i * 0.045f + (loop(0.5f) < 0.5f ? 0.0f : 0.014f)), half = bh * (0.13f - i * 0.045f), lx = w / 2 + side * (bw / 2 + out);
-            if (lx > 1 && lx < w - 2) line(lx, y + bh * 0.5f - half, lx, y + bh * 0.5f + half, std::max(2.0f, bw * 0.016f), lv_color_mix(ink, ground, (loop(0.5f) < 0.5f) == (i == 0) ? 130 : 60));
+            const float out = bw * (0.045f + i * 0.045f + (shakes() ? 0.0f : 0.014f)), half = bh * (0.13f - i * 0.045f), lx = w / 2 + side * (bw / 2 + out);
+            if (lx > 1 && lx < w - 2) line(lx, y + bh * 0.5f - half, lx, y + bh * 0.5f + half, std::max(2.0f, bw * 0.016f), lv_color_mix(ink, ground, shakes() == (i == 0) ? 130 : 60));
           }
     }
-    // The door: the ring of the progress, the rim, the glass.
-    const float ring = std::max(3.0f, d.r * 0.115f);
-    const bool live = phase != Phase::OFF && !away;
-    arc(d.x, d.y, d.r, ring, 0, 360, lv_color_mix(ink, behind, 34), LV_OPA_COVER, false);
-    const float part = phase == Phase::DONE ? 1 : progress;
-    if (live && part > 0.005f)
-      arc(d.x, d.y, d.r, ring, -90, -90 + 360 * std::min(1.0f, part),
-          ui::tone_color(phase == Phase::DONE ? tessera::Tone::GOOD : paused ? tessera::Tone::BUSY : tessera::Tone::ACCENT, theme::ACCENT));
-    const Door glass{d.x, d.y, d.r * 0.76f};
-    disc(d.x, d.y, d.r * 0.845f, lv_color_mix(ink, behind, 88));
-    drum(glass);
+    if (light() && body) return;   // its picture lies over the whole door
+    ring(d, behind);
+    disc(d.x, d.y, d.r * RIM, rim_of(behind));
+    if (!light()) drum({d.x, d.y, d.r * GLASS});
     badge(d, behind);
+  }
+  // The ring around the door: how far the wash is.
+  void ring(const Door &d, lv_color_t behind) {
+    const float width = std::max(3.0f, d.r * 0.115f), part = phase == Phase::DONE ? 1 : progress;
+    arc(d.x, d.y, d.r, width, 0, 360, lv_color_mix(ui::color(theme::INK), behind, 34), LV_OPA_COVER, false);
+    if (phase != Phase::OFF && !away && part > 0.005f)
+      arc(d.x, d.y, d.r, width, -90, -90 + 360 * std::min(1.0f, part),
+          ui::tone_color(phase == Phase::DONE ? tessera::Tone::GOOD : paused ? tessera::Tone::BUSY : tessera::Tone::ACCENT, theme::ACCENT));
   }
 
  public:

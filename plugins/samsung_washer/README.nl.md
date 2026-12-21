@@ -40,4 +40,5 @@ andere id's kies je de drie sensoren opnieuw in de instellingen van de plugin en
 
 - De tijd is de schatting van de machine zelf. Die schuift tijdens een was een paar minuten.
 - Alles aan de machine beweegt mee met wat hij doet: water, bellen, was, stoom en het display. Alleen dat stukje van het
-  scherm wordt opnieuw getekend, vier keer per seconde, en het wacht als het scherm met je vinger bezig is.
+  scherm wordt opnieuw getekend: zo'n dertig keer per seconde op een scherm dat foto's toont, vier keer per
+  seconde op de andere en in de editor. Het gaat rustiger als het scherm het druk heeft, en staat stil onder een open kaart.

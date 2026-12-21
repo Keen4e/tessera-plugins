@@ -16,6 +16,7 @@ class SamsungWasher : public Component, public tessera::Plugin {
  public:
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
+  void loop() override;
   void on_interval(uint32_t now_ms) override;
   bool settings(tessera::SettingsPage &page) override;
 
@@ -29,13 +30,14 @@ class SamsungWasher : public Component, public tessera::Plugin {
   bool follows(const char *job_entity) const { return !*job_entity || !strcmp(job_entity, job_entity_); }
   const Wash &wash() const { return wash_; }
   void emptied();
-  // The faces on the glass, which the plugin moves four times a second.
+  // The faces on the glass, which the plugin moves.
   void join(Face *face);
   void leave(Face *face);
   // The card, for the machine of the tile that was tapped; `named`: the tile has a name, which is then the title.
   void open(bool follows, int tile, bool named);
 
  protected:
+  void move(uint32_t now_ms);
   tessera::BarItem bar() const;
   text_sensor::TextSensor *machine_{}, *job_{}, *completion_{};
   switch_::Switch *popup_{};
