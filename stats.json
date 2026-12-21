@@ -23,13 +23,13 @@
    "likes": 4,
    "rating": 4.8,
    "ratings": 28,
-   "homes": 35
+   "homes": 36
   },
   "buienradar": {
    "likes": 12,
    "rating": 4.2,
    "ratings": 58,
-   "homes": 49
+   "homes": 51
   },
   "cinema": {
    "likes": 2,
@@ -44,7 +44,7 @@
    "homes": 17
   },
   "countdown": {
-   "likes": 1,
+   "likes": 2,
    "rating": null,
    "ratings": 1,
    "homes": 11
@@ -69,15 +69,15 @@
   },
   "dwd_rain": {
    "likes": 8,
-   "rating": 4.2,
-   "ratings": 49,
-   "homes": 36
+   "rating": 4.3,
+   "ratings": 50,
+   "homes": 38
   },
   "electricity_price": {
    "likes": 9,
    "rating": 4.6,
    "ratings": 27,
-   "homes": 24
+   "homes": 27
   },
   "energidata_price": {
    "likes": 6,
@@ -100,8 +100,8 @@
   "flip_clock": {
    "likes": 50,
    "rating": 4.6,
-   "ratings": 216,
-   "homes": 125
+   "ratings": 217,
+   "homes": 126
   },
   "guition_relays": {
    "likes": 11,
@@ -136,8 +136,8 @@
   "ora": {
    "likes": 26,
    "rating": 4.8,
-   "ratings": 74,
-   "homes": 102
+   "ratings": 75,
+   "homes": 103
   },
   "ov_departures": {
    "likes": 5,
@@ -173,7 +173,7 @@
    "likes": 11,
    "rating": 4.4,
    "ratings": 58,
-   "homes": 44
+   "homes": 46
   },
   "pollen": {
    "likes": 4,
@@ -209,7 +209,13 @@
    "likes": 4,
    "rating": 5,
    "ratings": 4,
-   "homes": 14
+   "homes": 16
+  },
+  "samsung_washer": {
+   "likes": 0,
+   "rating": null,
+   "ratings": 0,
+   "homes": 1
   },
   "scmt": {
    "likes": 3,
@@ -220,8 +226,8 @@
   "screen_camera": {
    "likes": 31,
    "rating": 4.7,
-   "ratings": 141,
-   "homes": 124
+   "ratings": 142,
+   "homes": 125
   },
   "sd_photos": {
    "likes": 0,
@@ -278,10 +284,10 @@
    "homes": 75
   },
   "timers": {
-   "likes": 13,
+   "likes": 14,
    "rating": 4.6,
-   "ratings": 55,
-   "homes": 62
+   "ratings": 56,
+   "homes": 63
   },
   "toothbrush": {
    "likes": 5,
@@ -310,7 +316,7 @@
   "waste_collection": {
    "likes": 24,
    "rating": 4.6,
-   "ratings": 101,
+   "ratings": 102,
    "homes": 72
   },
   "waste_overview": {
