@@ -44,7 +44,7 @@
    "homes": 17
   },
   "countdown": {
-   "likes": 2,
+   "likes": 1,
    "rating": null,
    "ratings": 1,
    "homes": 11
@@ -101,7 +101,7 @@
    "likes": 50,
    "rating": 4.6,
    "ratings": 218,
-   "homes": 128
+   "homes": 129
   },
   "guition_relays": {
    "likes": 11,
@@ -136,7 +136,7 @@
   "ora": {
    "likes": 26,
    "rating": 4.8,
-   "ratings": 77,
+   "ratings": 78,
    "homes": 102
   },
   "ov_departures": {
@@ -226,7 +226,7 @@
   "screen_camera": {
    "likes": 33,
    "rating": 4.7,
-   "ratings": 147,
+   "ratings": 148,
    "homes": 126
   },
   "select_buttons": {
@@ -280,8 +280,8 @@
   "timers": {
    "likes": 14,
    "rating": 4.6,
-   "ratings": 57,
-   "homes": 65
+   "ratings": 58,
+   "homes": 66
   },
   "toothbrush": {
    "likes": 5,
@@ -304,8 +304,8 @@
   "voice_assist": {
    "likes": 23,
    "rating": 4.5,
-   "ratings": 72,
-   "homes": 71
+   "ratings": 74,
+   "homes": 72
   },
   "waste_collection": {
    "likes": 24,
