@@ -485,6 +485,42 @@ tap_actions:
 | `domains` | Required. 1 to 16 domains: the kinds of tile it is offered for. |
 | `card` | Optional: the id of a card of this plugin that it opens, for the editor's description. |
 
+### For automations: `events` and `actions` (0.35)
+
+What the plugin tells Home Assistant's automations, and what it does when one asks. The app does the rest: it checks both
+ways, gives the plugin a part in **Events** with a wizard that builds the automation, and lists them on the plugin's page
+before anyone installs it.
+
+```yaml
+events:
+  - id: done
+    label: event_done
+    hint: event_done_hint
+    fields:
+      - { id: name, kind: text, label: field_name, filter: true }
+      - { id: minutes, kind: number, label: field_minutes }
+actions:
+  - id: start
+    label: action_start
+    screens: one
+    fields:
+      - { id: minutes, kind: number, label: field_minutes }
+      - { id: loud, kind: toggle, label: field_loud }
+```
+
+| Field | What it is |
+|---|---|
+| `id`, `label`, `hint` | Its id (as in the code: `tessera::emit`, `Plugin::on_action`), and texts. `hint` may be left out. At most 8 events and 8 actions |
+| `screens` | Actions only: `one` when an automation must name exactly one screen, else `any` (the default): those it names, or every one |
+| `fields` | At most 8: `id` (not source, event, action or screen), `kind` (`text`, `number`, `toggle`, `choice`), `label` |
+| `fields[].options` | A choice's 2 to 12 options, each `{ value, label }` |
+| `fields[].filter` | Events, a text: the wizard asks which words it must hold |
+| `fields[].default`, `fields[].hint` | Actions. Without a default the automation must give it; a toggle nobody mentions is off |
+
+An action's field with the id and kind of one of the event's is filled from the event. In Home Assistant they are the events
+`esp_screens_event` and `esp_screens_action`, with `source` (the plugin's id), `event` or `action`, `screen` and the fields.
+The plugin's id cannot be the name of a part of Events (`alert`, `alerts`, `doorbell`, `alarm`, `calls`, `zoom`).
+
 ### Top bar items: `bar_items`
 
 At most 4.
@@ -702,6 +738,7 @@ These are the fields whose minor the core records:
 | 0.25 | A tile's `sizes` with `full: true` and no `min` and `max` |
 | 0.26 | An entity option's `device_class` and `matches`, a tile's `from_device`, an option's `group`, a number's `optional` and `placeholder_from`, and more than 12 options on a tile |
 | 0.27 | `{option.attribute}` and `{option.attribute:decimals}` in a fetch's URL and headers, a fetch's `asked` (and `fetch:<id>` asks of the screen), more than 8 fields in a map, a tile's `fields` or an answer's `fields`, an entity option's `default`, and `popups` |
+| 0.35 | `events`, `actions` |
 
 What each minor brought to the C++ is in [FIRMWARE_API.md](FIRMWARE_API.md), "Versions".
 

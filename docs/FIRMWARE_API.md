@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.34)
+# The firmware API (plugin API 0.35)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -454,6 +454,25 @@ asked_ = tessera::send(this, request.as<JsonObjectConst>());
 `device_id` and `area_id` go as the target, the rest as the action's data. A request is at most 512 bytes; an answer at
 most about 3 KB: longer texts are cut to 48 bytes, and lists shortened from the end only when it does not fit. An answer the manifest maps under `answers` comes as its fields: a day of prices as one
 list of numbers instead of a list of objects ([MANIFEST.md](MANIFEST.md), "Answers").
+
+## Automations (0.35)
+
+The manifest's `events` and `actions` (docs/MANIFEST.md, "For automations") are two calls here:
+
+```cpp
+JsonDocument fields;
+fields["name"] = name_;
+fields["minutes"] = 5;
+tessera::emit(this, "done", fields.as<JsonObjectConst>());   // every field the event declares, 512 bytes together
+
+void on_action(const char *action, JsonObjectConst fields) override {
+  if (!strcmp(action, "start")) start(fields["minutes"] | 1, fields["loud"] | false);
+}
+```
+
+`on_action` gets every field the manifest declares, checked and at its default where the automation said nothing. It also comes
+while the screen rests: call `tessera::wake(this)` when there is something to see. `emit` is false when nothing went out, and
+the app sends at most 30 a minute from a screen: tell what happened, never a value that keeps changing.
 
 ## Sounds
 
@@ -1149,7 +1168,7 @@ ui::rotate(plane_, track - 45);   // in on_tick: the same angle again costs noth
 
 ## Not in the API yet
 
-A plugin's own messages beyond Home Assistant commands, faces of the screensaver's camera step (a plugin has faces
+Faces of the screensaver's camera step (a plugin has faces
 of the clock, the music and the photos, and steps of its own, 0.14), pictures in a popup, and a popup that scrolls.
 Home Assistant gives an ESPHome screen the words of an Assist answer in one piece at its end, never while an AI writes
 them, so a popup cannot show an answer before it is done. Pictures are on tiles (0.10), cards (0.13) and
@@ -1262,6 +1281,7 @@ brought:
 | 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
 | 0.33 | The SD card in the screen: `tessera::sd` (`card()`, `Folder`, `File`, `address()`), the address `sd:/...` for `ui::set_picture`, the feature `sd_card`, and a screensaver step of its own with `when: always` and neither `data` nor `domains`. `tools/check.py` refuses `tessera::sd` in a plugin of an older `api`. |
 | 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens and the 4-inch Guition. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.35 | Events and actions for Home Assistant's automations: `tessera::emit` and `Plugin::on_action` ("Automations"). |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").
