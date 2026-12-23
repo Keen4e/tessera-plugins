@@ -2,9 +2,9 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 15,
+   "likes": 16,
    "rating": 4.6,
-   "ratings": 50,
+   "ratings": 51,
    "homes": 50
   },
   "av_wall_panel_controls": {
@@ -45,8 +45,8 @@
   },
   "countdown": {
    "likes": 1,
-   "rating": null,
-   "ratings": 2,
+   "rating": 5,
+   "ratings": 3,
    "homes": 12
   },
   "creality": {
@@ -100,7 +100,7 @@
   "flip_clock": {
    "likes": 50,
    "rating": 4.6,
-   "ratings": 222,
+   "ratings": 224,
    "homes": 130
   },
   "guition_relays": {
@@ -136,7 +136,7 @@
   "ora": {
    "likes": 27,
    "rating": 4.8,
-   "ratings": 80,
+   "ratings": 81,
    "homes": 103
   },
   "ov_departures": {
@@ -170,9 +170,9 @@
    "homes": 34
   },
   "plane_radar": {
-   "likes": 12,
+   "likes": 13,
    "rating": 4.4,
-   "ratings": 62,
+   "ratings": 63,
    "homes": 46
   },
   "pollen": {
@@ -203,12 +203,12 @@
    "likes": 4,
    "rating": 4.6,
    "ratings": 5,
-   "homes": 20
+   "homes": 21
   },
   "radio": {
-   "likes": 4,
+   "likes": 5,
    "rating": 5,
-   "ratings": 4,
+   "ratings": 5,
    "homes": 19
   },
   "samsung_washer": {
@@ -224,13 +224,13 @@
    "homes": 17
   },
   "screen_camera": {
-   "likes": 34,
+   "likes": 35,
    "rating": 4.7,
-   "ratings": 154,
-   "homes": 128
+   "ratings": 156,
+   "homes": 129
   },
   "sd_photos": {
-   "likes": 0,
+   "likes": 1,
    "rating": null,
    "ratings": 1,
    "homes": 1
@@ -238,13 +238,13 @@
   "select_buttons": {
    "likes": 5,
    "rating": 4.7,
-   "ratings": 10,
+   "ratings": 11,
    "homes": 32
   },
   "status_tile": {
    "likes": 17,
    "rating": 4.7,
-   "ratings": 88,
+   "ratings": 89,
    "homes": 88
   },
   "sweden_public_transport": {
@@ -280,7 +280,7 @@
   "thermo_dial": {
    "likes": 20,
    "rating": 4.6,
-   "ratings": 66,
+   "ratings": 67,
    "homes": 76
   },
   "timers": {
@@ -309,8 +309,8 @@
   },
   "voice_assist": {
    "likes": 24,
-   "rating": 4.5,
-   "ratings": 75,
+   "rating": 4.6,
+   "ratings": 76,
    "homes": 72
   },
   "waste_collection": {
@@ -322,8 +322,8 @@
   "waste_overview": {
    "likes": 11,
    "rating": 4.6,
-   "ratings": 65,
-   "homes": 40
+   "ratings": 66,
+   "homes": 41
   },
   "waze_traveltime": {
    "likes": 8,
