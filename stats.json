@@ -5,7 +5,7 @@
    "likes": 15,
    "rating": 4.6,
    "ratings": 50,
-   "homes": 49
+   "homes": 50
   },
   "av_wall_panel_controls": {
    "likes": 4,
@@ -28,7 +28,7 @@
   "buienradar": {
    "likes": 12,
    "rating": 4.2,
-   "ratings": 59,
+   "ratings": 60,
    "homes": 54
   },
   "cinema": {
@@ -64,7 +64,7 @@
   "custom_card": {
    "likes": 42,
    "rating": 4.7,
-   "ratings": 159,
+   "ratings": 160,
    "homes": 126
   },
   "dwd_rain": {
@@ -100,13 +100,13 @@
   "flip_clock": {
    "likes": 50,
    "rating": 4.6,
-   "ratings": 221,
-   "homes": 129
+   "ratings": 222,
+   "homes": 130
   },
   "guition_relays": {
    "likes": 11,
    "rating": 5,
-   "ratings": 60,
+   "ratings": 61,
    "homes": 37
   },
   "ha_task_list": {
@@ -167,7 +167,7 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 22,
-   "homes": 33
+   "homes": 34
   },
   "plane_radar": {
    "likes": 12,
@@ -197,19 +197,19 @@
    "likes": 1,
    "rating": null,
    "ratings": 1,
-   "homes": 12
+   "homes": 13
   },
   "pv_overview": {
    "likes": 4,
    "rating": 4.6,
    "ratings": 5,
-   "homes": 19
+   "homes": 20
   },
   "radio": {
    "likes": 4,
    "rating": 5,
    "ratings": 4,
-   "homes": 18
+   "homes": 19
   },
   "samsung_washer": {
    "likes": 0,
@@ -224,10 +224,16 @@
    "homes": 17
   },
   "screen_camera": {
-   "likes": 33,
+   "likes": 34,
    "rating": 4.7,
-   "ratings": 152,
+   "ratings": 154,
    "homes": 128
+  },
+  "sd_photos": {
+   "likes": 0,
+   "rating": null,
+   "ratings": 1,
+   "homes": 1
   },
   "select_buttons": {
    "likes": 5,
@@ -238,8 +244,8 @@
   "status_tile": {
    "likes": 17,
    "rating": 4.7,
-   "ratings": 87,
-   "homes": 87
+   "ratings": 88,
+   "homes": 88
   },
   "sweden_public_transport": {
    "likes": 1,
@@ -263,7 +269,7 @@
    "likes": 3,
    "rating": 4.2,
    "ratings": 28,
-   "homes": 32
+   "homes": 31
   },
   "textline": {
    "likes": 0,
@@ -281,7 +287,7 @@
    "likes": 15,
    "rating": 4.6,
    "ratings": 58,
-   "homes": 67
+   "homes": 66
   },
   "toothbrush": {
    "likes": 5,
@@ -292,8 +298,8 @@
   "utility_stats": {
    "likes": 1,
    "rating": 5,
-   "ratings": 3,
-   "homes": 4
+   "ratings": 4,
+   "homes": 5
   },
   "vinyl_deck": {
    "likes": 5,
@@ -311,13 +317,13 @@
    "likes": 25,
    "rating": 4.6,
    "ratings": 105,
-   "homes": 73
+   "homes": 74
   },
   "waste_overview": {
    "likes": 11,
    "rating": 4.6,
-   "ratings": 64,
-   "homes": 39
+   "ratings": 65,
+   "homes": 40
   },
   "waze_traveltime": {
    "likes": 8,
