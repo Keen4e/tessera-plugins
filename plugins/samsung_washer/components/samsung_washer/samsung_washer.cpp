@@ -234,8 +234,9 @@ struct Facts {
 
 // The machine and its words, laid out by the room there is: one cell to the whole page, the card and the popup.
 //
-// It moves four times a second, with the plugin's own interval, while the screen ticks it: a tile off the glass gets no
-// ticks, and on a still glass they are a minute apart, so there it stands still between them.
+// It moves while the screen ticks it: a tile off the glass gets no ticks, and on a still glass they are a minute apart, so
+// there it stands still between them. With its drum as a picture (machine.h) it moves up to thirty times a second, on the
+// plugin's loop; without one, and in the editor, which has no loop, with the plugin's own interval, four times a second.
 class Face {
  public:
   ~Face() {
@@ -246,12 +247,16 @@ class Face {
     const uint32_t now = millis();
     lively_ = ticked_ && now - ticked_ < 3000;
     ticked_ = now;
-    if (!lively_) machine.step(0.7f);
+    if (!lively_) machine.stop(), machine.step(0.7f, true);
   }
-  void beat(uint32_t now) {
-    const uint32_t gone = std::min<uint32_t>(now - beat_, 500);
+  // `busy`: how much the screen asks to give up now (tessera::squeeze): half of the steps, or three quarters. Steps that are
+  // not light wait until it is not busy at all: a finger comes first.
+  void beat(uint32_t now, uint8_t busy) {
+    if (!lively_ || now - ticked_ > 2500) return machine.stop();   // off the glass: its picture's memory goes too
+    const uint32_t gone = std::min<uint32_t>(now - beat_, 250);
+    if (gone < (machine.light() ? STEP_MS << std::min<uint8_t>(busy, 2) : 240u)) return;
     beat_ = now;
-    if (!lively_ || now - ticked_ > 2500 || !machine.moving()) return;
+    if (!machine.moving() || (busy && !machine.light()) || machine.covered()) return;
     machine.step(gone / 1000.0f);
     if (machine.turning()) steps_.run(std::fmod(machine.clock / 2.5f, 1.0f));
   }
@@ -259,8 +264,8 @@ class Face {
   void make(lv_obj_t *parent, SamsungWasher *plugin, const char *name, int w, int h, Place place) {
     plugin_ = plugin, place_ = place;
     const bool large = ui::large();
-    machine.place = place;
     plugin->join(this);
+    machine.place = place;
     machine.make(parent);
     head_ = ui::label(parent, Font::TITLE, theme::INK);
     line_ = ui::label(parent, Font::BODY, theme::MUTED);
@@ -343,6 +348,7 @@ class Face {
   Machine machine;
 
  private:
+  static constexpr uint32_t STEP_MS = 30;   // two turns of the screen's own loop, which takes 16 ms
   SamsungWasher *plugin_{};
   lv_obj_t *head_{}, *line_{}, *when_{}, *facts_{}, *name_{};
   Steps steps_;
@@ -448,7 +454,7 @@ class WasherTile : public tessera::Tile {
   }
   void on_theme() override {
     face_.paint(view_, tessera::epoch());
-    lv_obj_invalidate(face_.machine.obj);
+    face_.machine.again();
   }
   void on_tap() override { view_.plugin->open(view_.follows, tile_, named_); }
 
@@ -515,7 +521,7 @@ class WasherCard : public tessera::Card {
     fill(panel_, ui::color(theme::CARD));
     key_.theme();
     paint();
-    lv_obj_invalidate(face_.machine.obj);
+    face_.machine.again();
   }
   void on_tap() override {
     if (key_.hit()) view_.plugin->emptied(), paint();
@@ -569,7 +575,7 @@ class WasherPopup : public tessera::Popup {
     ui::set_color(title_, theme::INK);
     key_.theme();
     face_.paint(view_, tessera::epoch());
-    lv_obj_invalidate(face_.machine.obj);
+    face_.machine.again();
   }
   void on_tap() override {
     if (!key_.hit()) return;
@@ -594,14 +600,20 @@ void SamsungWasher::setup() {
 }
 
 void SamsungWasher::on_interval(uint32_t now_ms) {
-  // Not while the screen is busy with a finger or a picture: those come first.
-  if (!tessera::squeeze(tessera::Work::BACKGROUND))
-    for (Face *face : faces_) face->beat(now_ms);
+  move(now_ms);
   if (!machine_ || !job_ || !completion_) return;
   if (wash_.feed(machine_->state.c_str(), job_->state.c_str(), completion_->state.c_str(), tessera::epoch()) && popup_ && popup_->state)
     tessera::show_popup(this, [this]() { return new WasherPopup(this); }, tessera::PopupWidth::WIDE);
   const uint32_t now = tessera::epoch();
   if (wash_.phase == Phase::DONE && wash_.done_at && now > wash_.done_at + DONE_FOR) wash_.emptied();
+}
+
+void SamsungWasher::loop() { move(millis()); }
+
+void SamsungWasher::move(uint32_t now_ms) {
+  if (faces_.empty()) return;
+  const uint8_t busy = tessera::squeeze(tessera::Work::BACKGROUND);
+  for (Face *face : faces_) face->beat(now_ms, busy);
 }
 
 void SamsungWasher::open(bool follows, int tile, bool named) {

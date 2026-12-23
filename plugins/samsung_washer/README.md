@@ -40,4 +40,5 @@ ids, choose the three sensors again in the plugin's settings and build the scree
 
 - The time left is the machine's own estimate. It moves by a few minutes during a wash.
 - Everything on the machine moves with what it does: water, bubbles, laundry, steam and the display. Only that part of
-  the screen is drawn again, four times a second, and it waits while the screen is busy with your finger.
+  the screen is drawn again: about thirty times a second on a screen that shows pictures, four times a second on the others
+  and in the editor. It slows down while the screen is busy, and stands still under an open card.
