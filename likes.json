@@ -43,16 +43,16 @@
   "tankerkoenig": 6,
   "tap_sound": 3,
   "thermo_dial": 20,
-  "timers": 14,
+  "timers": 15,
   "toothbrush": 5,
   "utility_stats": 1,
   "vinyl_deck": 5,
   "voice_assist": 24,
-  "waste_collection": 24,
+  "waste_collection": 25,
   "waste_overview": 11,
   "waze_traveltime": 8,
   "weather_warnings": 2,
-  "wifi_qr": 14,
+  "wifi_qr": 15,
   "world_clock": 4
  }
 }
