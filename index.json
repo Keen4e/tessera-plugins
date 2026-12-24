@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-23T12:44:02Z",
+ "generated": "2026-12-24T12:51:50Z",
  "plugin_api": "0.35",
  "blocked": [],
  "featured": [
@@ -7518,14 +7518,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "0.13.1",
-    "sha": "21ca39425c752b177b42ff257a7421c4db787ae0",
-    "date": "2026-11-19",
-    "tag": "v0.13.1"
+    "version": "0.14.0",
+    "sha": "b60ac056fc83652360af8f808702346fb47f5bc8",
+    "date": "2026-12-24",
+    "tag": "v0.14.0"
    },
    "manifest": {
     "id": "electricity_price",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "api": "0.26",
     "icon": "flash",
     "maintainer": "Heronimonimo",
@@ -7538,7 +7538,7 @@
      "esphome": "2026.6.2"
     },
     "boards": "any",
-    "flash_kb": 16,
+    "flash_kb": 30,
     "bar_items": [
      {
       "id": "price",
@@ -7666,6 +7666,23 @@
          {
           "value": "dotted",
           "label": "grid_dotted"
+         }
+        ]
+       },
+       {
+        "id": "y_axis",
+        "kind": "choice",
+        "default": "zero",
+        "label": "y_axis",
+        "hint": "y_axis_hint",
+        "choices": [
+         {
+          "value": "zero",
+          "label": "y_axis_zero"
+         },
+         {
+          "value": "low",
+          "label": "y_axis_low"
          }
         ]
        },
@@ -7883,6 +7900,23 @@
         ]
        },
        {
+        "id": "y_axis",
+        "kind": "choice",
+        "default": "zero",
+        "label": "y_axis",
+        "hint": "y_axis_hint",
+        "choices": [
+         {
+          "value": "zero",
+          "label": "y_axis_zero"
+         },
+         {
+          "value": "low",
+          "label": "y_axis_low"
+         }
+        ]
+       },
+       {
         "id": "ahead",
         "kind": "toggle",
         "default": false,
@@ -8092,6 +8126,23 @@
          {
           "value": "dotted",
           "label": "grid_dotted"
+         }
+        ]
+       },
+       {
+        "id": "y_axis",
+        "kind": "choice",
+        "default": "zero",
+        "label": "y_axis",
+        "hint": "y_axis_hint",
+        "choices": [
+         {
+          "value": "zero",
+          "label": "y_axis_zero"
+         },
+         {
+          "value": "low",
+          "label": "y_axis_low"
          }
         ]
        },
@@ -8309,6 +8360,23 @@
          {
           "value": "dotted",
           "label": "grid_dotted"
+         }
+        ]
+       },
+       {
+        "id": "y_axis",
+        "kind": "choice",
+        "default": "zero",
+        "label": "y_axis",
+        "hint": "y_axis_hint",
+        "choices": [
+         {
+          "value": "zero",
+          "label": "y_axis_zero"
+         },
+         {
+          "value": "low",
+          "label": "y_axis_low"
          }
         ]
        },
@@ -8535,6 +8603,23 @@
         ]
        },
        {
+        "id": "y_axis",
+        "kind": "choice",
+        "default": "zero",
+        "label": "y_axis",
+        "hint": "y_axis_hint",
+        "choices": [
+         {
+          "value": "zero",
+          "label": "y_axis_zero"
+         },
+         {
+          "value": "low",
+          "label": "y_axis_low"
+         }
+        ]
+       },
+       {
         "id": "ahead",
         "kind": "toggle",
         "default": false,
@@ -8684,6 +8769,10 @@
       "grid_none": "Ingen",
       "grid_solid": "Fuld",
       "grid_dotted": "Prikket",
+      "y_axis": "Prisaksen starter ved",
+      "y_axis_hint": "Hvor grafens prisakse starter. Ved den laveste pris: ved den laveste viste pris, minus en tiendedel af spændet, så forskellene træder frem, når alle priser er høje.",
+      "y_axis_zero": "Nul",
+      "y_axis_low": "Den laveste pris",
       "bar_price": "Elpris",
       "bar_example": "2,31 kr/kWh",
       "tile_name_epex": "Elpris (EPEX Spot)",
@@ -8761,6 +8850,10 @@
       "grid_none": "Keine",
       "grid_solid": "Durchgezogen",
       "grid_dotted": "Gepunktet",
+      "y_axis": "Preisachse beginnt bei",
+      "y_axis_hint": "Wo die Preisachse der Grafik beginnt. Beim niedrigsten Preis: beim niedrigsten gezeigten Preis, abzüglich eines Zehntels der Spanne, damit die Unterschiede auffallen, wenn alle Preise hoch sind.",
+      "y_axis_zero": "Null",
+      "y_axis_low": "Dem niedrigsten Preis",
       "bar_price": "Strompreis",
       "bar_example": "0,472 €/kWh",
       "tile_name_epex": "Strompreis (EPEX Spot)",
@@ -8838,6 +8931,10 @@
       "grid_none": "None",
       "grid_solid": "Solid",
       "grid_dotted": "Dotted",
+      "y_axis": "Price axis starts at",
+      "y_axis_hint": "Where the graph's price axis starts. At the lowest price: from the lowest price shown, less a tenth of the span, so the differences stand out when every price is high.",
+      "y_axis_zero": "Zero",
+      "y_axis_low": "The lowest price",
       "bar_price": "Electricity price",
       "bar_example": "0.472 €/kWh",
       "tile_name_epex": "Electricity price (EPEX Spot)",
@@ -8915,6 +9012,10 @@
       "grid_none": "Geen",
       "grid_solid": "Doorgetrokken",
       "grid_dotted": "Gestippeld",
+      "y_axis": "Prijsas begint bij",
+      "y_axis_hint": "Waar de prijsas van de grafiek begint. Bij de laagste prijs: bij de laagste getoonde prijs, min een tiende van het verschil, zodat de verschillen opvallen als alle prijzen hoog zijn.",
+      "y_axis_zero": "Nul",
+      "y_axis_low": "De laagste prijs",
       "bar_price": "Stroomprijs",
       "bar_example": "0,472 €/kWh",
       "tile_name_epex": "Stroomprijs (EPEX Spot)",
@@ -8946,10 +9047,10 @@
     }
    },
    "readme": {
-    "en": "# Electricity price\n\nThe electricity price now as a tile, with the graph of today and tomorrow on bigger tiles and on a card of its own.\nIt reads the price sensor of **Nord Pool** (HACS `nordpool`), **ENTSO-e** (`entsoe`), **GE-Spot** (`ge_spot`), **EPEX Spot** (HACS `epex_spot`, for example `sensor.epex_spot_data_total_price`) or **Energi Data Service** (HACS `energidataservice`, Danish prices) in Home Assistant. For GE-Spot, use its price sensor in a currency per kWh (not the cents display).\n\nIt runs on every board Tessera supports (`boards: any`), from the CYD to the 10.1-inch screens.\n\n## Set up\n\n1. In Tessera, open **Plugins** and choose **Electricity price**, or choose **Add with a link** and paste\n   `https://github.com/Heronimonimo/tessera-electricity-price`. Tick your screens; each builds once.\n2. In Layout, place the **Electricity price (Nord Pool)**, **Electricity price (ENTSO-e)**, **Electricity price\n   (GE-Spot)**, **Electricity price (EPEX Spot)** or **Electricity price (Energi Data Service)** tile from the library's Plugins group, at any size from 1x1 up to the whole page. A tile smaller than\n   2x2 shows the price with the meter bar; from 2x2 up it adds the graph.\n3. In the inspector, choose your price sensor. The list holds only the sensors that fit the tile you placed.\n4. Choose the unit, **EUR/kWh** (`0.273`) or **ct/kWh** (`27.3`), and the number of decimals (in ct/kWh at most one).\n   The Energi Data Service tile shows **kr/kWh** (`2.31`) or **øre/kWh** (`231`).\n5. Optionally set your tariff (below).\n6. Tap a bar of the graph to see its price and time slot for a few seconds, on a bigger tile and on the full screen card. On a tile, tap that bar again, or beside the bars, to open the card: the price now, the lowest and highest still to come, the day's average, and the graph.\n\n## Your tariff\n\nThe sensor gives the market price p. In the inspector you can type what you really pay, and what you get back, as a\nformula in p:\n\n| Field | Example | Means |\n|---|---|---|\n| **Delivery price** | `(p+0.12)*1.21` | Energy tax and surcharge on top, then 21% VAT |\n| | `0.25` | A fixed price |\n| **Feed-in price** | `p-0.02` | The market price minus your supplier's 2 cents |\n| | `0,07` | A fixed feed-in price |\n\nA formula has p, numbers (`0.12` or `0,12`), `+ - * /` and brackets. The numbers are in the sensor's currency per\nkWh (0.02, not 2), also when the tile shows cents. An empty delivery price is the sensor's own price; an empty feed-in\nprice is none. A formula with a typo shows \"Check the formula\" on the screen in place of the price; the editor\ncannot check it for you.\n\nWith a feed-in price each bar runs from the feed-in price to the delivery price, so you see the gap between the two\nover the day, also when feed-in is the higher one. The tile and the card show the feed-in price of now under the\nprice. The editor's preview shows the sensor's own price: it cannot work out the formula.\n\n## Bars or a stepped line\n\nIn the inspector, **Graph** chooses **Bars** or **Stepped line**. The stepped line follows the price slot by slot in\nthe same colours as the bars, with a dot for now. With a feed-in price it is a thin grey line under the delivery\nprice. **Fill under the line** adds a faint fill down to zero, or to the feed-in price. The card shows the graph of\nthe tile you open it from. **Grid lines** draws solid or dotted lines across the graph at its price labels.\n\n**Next 24 hours only** shows the 24 hours from now instead of today and tomorrow, and takes the meter's range and the\ncard's average, lowest and highest from those hours. Until tomorrow's prices are in (in the afternoon), they end at\nmidnight.\n\n**Graph starts at** shows 24 hours from an hour of your choice, such as 13:00 to 13:00 the next day, in place of today\nand tomorrow, and takes the meter's range and the card's average, lowest and highest from those hours. Before that hour\nthe graph starts yesterday at that hour. Only the EPEX Spot integration keeps yesterday's prices; with Nord Pool,\nENTSO-e, GE-Spot and Energi Data Service those hours stay empty. With an hour set, **Next 24 hours only** has no\neffect.\n\nWith **Next 24 hours only**, the Energi Data Service tile fills the hours after the known prices with Carnot's forecast\nin fainter bars, when the forecast is on in the integration's options (with a free Carnot account). The card's lowest\nand highest come from the known prices only.\n\n**Price per** shows every quarter of an hour, as the sensor has them, or each hour as the average of its four quarters.\nThe price now, the graph and the card's lowest, highest and average follow it.\n\n## The cheapest hours\n\n**Cheapest hours** (1 to 6) marks the cheapest hours still to come with a dark stroke over their bars, of the known\nprices only. **Cheapest hours as** chooses each on its own, wherever it falls, or the cheapest stretch of that many\nhours in a row, handy for a dishwasher or a car. The card names them over its graph: \"Cheapest 02:00 · 03:00 · 13:00\",\nor \"Cheapest 02:00–05:00\". 0 marks none.\n\n## Colours and the name\n\nThe bars, the line and the meter are green, amber or red by where a price stands between the day's lowest and highest.\nTo colour by prices of your own, open **Colours** in the tile's options and set **Cheap below** and **Too expensive\nabove**, in the tile's unit (0.25 for €/kWh, 25 for cents): green below the first, red above the second, amber\nbetween. With only one of them set, the other colour is not used. With both empty the colours follow the day.\n\n**Show the name** off leaves the tile's name out, so the price has the whole row.\n\n## The price in the top bar\n\nPlace **Electricity price** on a page's top bar in the editor, under \"From plugins\". It shows the price now exactly\nas your price tile does: the same sensor, formula, unit and decimals. With more than one price tile on the screen, the\nfirst one with a sensor gives it. The top bar needs a price tile on the screen, on any page.\n\n## Good to know\n\n- The cheapest hours, the price per hour, the Energi Data Service tile with its forecast, and the graph drawn in one\n  part come from Andware's [Elpris](https://github.com/Andware/tessera-energidata-price), which was built on this\n  plugin. Thanks!\n- The graph has a bar for every quarter of an hour when the sensor has quarter prices, else for every hour. A tile\n  with more than 100 slots (quarters of today and tomorrow) joins neighbouring quarters into one bar; the card shows\n  them all. Past bars are grey, the bar now is the accent colour, and the bars to come are green, amber or red by their\n  place between the lowest and highest price. Prices below zero hang under the zero line.\n- Tomorrow's bars appear on their own as soon as the sensor has them (the day-ahead prices come in the afternoon).\n- The price of now is the current time slot of today's list, as the bar of now shows it, not the sensor's state.\n  For ENTSO-e, choose its average-price sensor for a tile: it is the one with the lists (the tile and the top bar\n  still show the price of now).\n- The unit comes from the sensor (`EUR/kWh` shows as `€/kWh`). A sensor that reports per MWh is shown per kWh.\n- On the days the clock changes, the graph has 23 or 25 hours, each where it is on the clock.\n- EPEX Spot's total price sensor already holds surcharges and VAT, so its delivery formula can stay empty.\n- The EPEX Spot tile and the German translation come from Nekromonger's\n  [tessera-strompreis](https://github.com/Nekromonger/tessera-strompreis).\n"
+    "en": "# Electricity price\n\nThe electricity price now as a tile, with the graph of today and tomorrow on bigger tiles and on a card of its own.\nIt reads the price sensor of **Nord Pool** (HACS `nordpool`), **ENTSO-e** (`entsoe`), **GE-Spot** (`ge_spot`), **EPEX Spot** (HACS `epex_spot`, for example `sensor.epex_spot_data_total_price`) or **Energi Data Service** (HACS `energidataservice`, Danish prices) in Home Assistant. For GE-Spot, use its price sensor in a currency per kWh (not the cents display).\n\nIt runs on every board Tessera supports (`boards: any`), from the CYD to the 10.1-inch screens.\n\n## Set up\n\n1. In Tessera, open **Plugins** and choose **Electricity price**, or choose **Add with a link** and paste\n   `https://github.com/Heronimonimo/tessera-electricity-price`. Tick your screens; each builds once.\n2. In Layout, place the **Electricity price (Nord Pool)**, **Electricity price (ENTSO-e)**, **Electricity price\n   (GE-Spot)**, **Electricity price (EPEX Spot)** or **Electricity price (Energi Data Service)** tile from the library's Plugins group, at any size from 1x1 up to the whole page. A tile smaller than\n   2x2 shows the price with the meter bar; from 2x2 up it adds the graph.\n3. In the inspector, choose your price sensor. The list holds only the sensors that fit the tile you placed.\n4. Choose the unit, **EUR/kWh** (`0.273`) or **ct/kWh** (`27.3`), and the number of decimals (in ct/kWh at most one).\n   The Energi Data Service tile shows **kr/kWh** (`2.31`) or **øre/kWh** (`231`).\n5. Optionally set your tariff (below).\n6. Tap a bar of the graph to see its price and time slot for a few seconds, on a bigger tile and on the full screen card. On a tile, tap that bar again, or beside the bars, to open the card: the price now, the lowest and highest still to come, the day's average, and the graph.\n\n## Your tariff\n\nThe sensor gives the market price p. In the inspector you can type what you really pay, and what you get back, as a\nformula in p:\n\n| Field | Example | Means |\n|---|---|---|\n| **Delivery price** | `(p+0.12)*1.21` | Energy tax and surcharge on top, then 21% VAT |\n| | `0.25` | A fixed price |\n| **Feed-in price** | `p-0.02` | The market price minus your supplier's 2 cents |\n| | `0,07` | A fixed feed-in price |\n\nA formula has p, numbers (`0.12` or `0,12`), `+ - * /` and brackets. The numbers are in the sensor's currency per\nkWh (0.02, not 2), also when the tile shows cents. An empty delivery price is the sensor's own price; an empty feed-in\nprice is none. A formula with a typo shows \"Check the formula\" on the screen in place of the price; the editor\ncannot check it for you.\n\nWith a feed-in price each bar runs from the feed-in price to the delivery price, so you see the gap between the two\nover the day, also when feed-in is the higher one. The tile and the card show the feed-in price of now under the\nprice. The editor's preview shows the sensor's own price: it cannot work out the formula.\n\n## Bars or a stepped line\n\nIn the inspector, **Graph** chooses **Bars** or **Stepped line**. The stepped line follows the price slot by slot in\nthe same colours as the bars, with a dot for now. With a feed-in price it is a thin grey line under the delivery\nprice. **Fill under the line** adds a faint fill down to zero, or to the feed-in price. The card shows the graph of\nthe tile you open it from. **Grid lines** draws solid or dotted lines across the graph at its price labels.\n\n**Price axis starts at** chooses where the graph's price axis begins: at **Zero**, as before, or at **The lowest\nprice** shown, less a tenth of the span between the lowest and highest. When every price is high, the differences\nover the day then fill the graph instead of a thin band at its top. The axis does not go below zero while every price\nis above it.\n\n**Next 24 hours only** shows the 24 hours from now instead of today and tomorrow, and takes the meter's range and the\ncard's average, lowest and highest from those hours. Until tomorrow's prices are in (in the afternoon), they end at\nmidnight.\n\n**Graph starts at** shows 24 hours from an hour of your choice, such as 13:00 to 13:00 the next day, in place of today\nand tomorrow, and takes the meter's range and the card's average, lowest and highest from those hours. Before that hour\nthe graph starts yesterday at that hour. Only the EPEX Spot integration keeps yesterday's prices; with Nord Pool,\nENTSO-e, GE-Spot and Energi Data Service those hours stay empty. With an hour set, **Next 24 hours only** has no\neffect.\n\nWith **Next 24 hours only**, the Energi Data Service tile fills the hours after the known prices with Carnot's forecast\nin fainter bars, when the forecast is on in the integration's options (with a free Carnot account). The card's lowest\nand highest come from the known prices only.\n\n**Price per** shows every quarter of an hour, as the sensor has them, or each hour as the average of its four quarters.\nThe price now, the graph and the card's lowest, highest and average follow it.\n\n## The cheapest hours\n\n**Cheapest hours** (1 to 6) marks the cheapest hours still to come with a dark stroke over their bars, of the known\nprices only. **Cheapest hours as** chooses each on its own, wherever it falls, or the cheapest stretch of that many\nhours in a row, handy for a dishwasher or a car. The card names them over its graph: \"Cheapest 02:00 · 03:00 · 13:00\",\nor \"Cheapest 02:00–05:00\". 0 marks none.\n\n## Colours and the name\n\nThe bars, the line and the meter are green, amber or red by where a price stands between the day's lowest and highest.\nTo colour by prices of your own, open **Colours** in the tile's options and set **Cheap below** and **Too expensive\nabove**, in the tile's unit (0.25 for €/kWh, 25 for cents): green below the first, red above the second, amber\nbetween. With only one of them set, the other colour is not used. With both empty the colours follow the day.\n\n**Show the name** off leaves the tile's name out, so the price has the whole row.\n\n## The price in the top bar\n\nPlace **Electricity price** on a page's top bar in the editor, under \"From plugins\". It shows the price now exactly\nas your price tile does: the same sensor, formula, unit and decimals. With more than one price tile on the screen, the\nfirst one with a sensor gives it. The top bar needs a price tile on the screen, on any page.\n\n## Good to know\n\n- The cheapest hours, the price per hour, the Energi Data Service tile with its forecast, and the graph drawn in one\n  part come from Andware's [Elpris](https://github.com/Andware/tessera-energidata-price), which was built on this\n  plugin. Thanks!\n- The graph has a bar for every quarter of an hour when the sensor has quarter prices, else for every hour. A tile\n  with more than 100 slots (quarters of today and tomorrow) joins neighbouring quarters into one bar; the card shows\n  them all. Past bars are grey, the bar now is the accent colour, and the bars to come are green, amber or red by their\n  place between the lowest and highest price. Prices below zero hang under the zero line.\n- Tomorrow's bars appear on their own as soon as the sensor has them (the day-ahead prices come in the afternoon).\n- The price of now is the current time slot of today's list, as the bar of now shows it, not the sensor's state.\n  For ENTSO-e, choose its average-price sensor for a tile: it is the one with the lists (the tile and the top bar\n  still show the price of now).\n- The unit comes from the sensor (`EUR/kWh` shows as `€/kWh`). A sensor that reports per MWh is shown per kWh.\n- On the days the clock changes, the graph has 23 or 25 hours, each where it is on the clock.\n- EPEX Spot's total price sensor already holds surcharges and VAT, so its delivery formula can stay empty.\n- The EPEX Spot tile and the German translation come from Nekromonger's\n  [tessera-strompreis](https://github.com/Nekromonger/tessera-strompreis).\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.13.1\n- Nothing changes on the screen. The picture on the Plugins page shows 0.13.0: the price per hour, the cheapest hours\n  marked on the graph and the colours.\n\n## 0.13.0\n- **Energi Data Service**: a fifth tile, **Electricity price (Energi Data Service)**, for the Danish prices of the HACS\n  `energidataservice` integration, in kr/kWh or øre/kWh. With **Next 24 hours only** it fills the hours after the\n  known prices with Carnot's forecast in fainter bars, when the forecast is on in the integration. The plugin also\n  speaks Danish now.\n- **Cheapest hours**, a new option on every tile: the graph marks the cheapest 1 to 6 hours still to come with a dark\n  stroke over their bars, and the card names them over the graph (\"Cheapest 02:00–05:00\"). **Cheapest hours as**\n  chooses each on its own, or the cheapest stretch in a row, for a dishwasher or a car. Off (0) until you set it.\n- **Price per**, a new option on every tile: every quarter of an hour, as before, or each hour as the average of its\n  four quarters. The price now, the graph, the lowest, highest and average follow it.\n- A tile takes half the layout memory it did (8000 in place of 16000), so more tiles fit on a screen: the graph and\n  the meter are each drawn in one part instead of one part per bar and per cell. They look and take taps as before.\n- These four come from Andware's [Elpris](https://github.com/Andware/tessera-energidata-price), built on this plugin.\n- **Show the name**, a new option of the tile: turn it off and the price has the whole row.\n- **Colours**, a new section of the tile's options: set **Cheap below** and **Too expensive above** in the tile's unit,\n  and the bars, the line and the meter are green below the first, red above the second and amber between, on the tile\n  and on its card. Left empty, the colours follow the day's lowest and highest price, as before. On a day when every\n  price is high, the whole graph is then red.\n- **Graph starts at**, a new option of the tile: the graph shows 24 hours from that hour, such as 13:00 to 13:00 the\n  next day, in place of today and tomorrow, on the tile and on its card. Before that hour it starts yesterday at that\n  hour. Only EPEX Spot keeps yesterday's prices; with the others those hours stay empty. After Nekromonger's\n  tessera-strompreis.\n- Needs Tessera 0.4.98 or later (plugin API 0.26).\n\n## 0.12.0\n- EPEX Spot: a fourth tile, **Electricity price (EPEX Spot)**, for the sensor of the HACS `epex_spot` integration. Its\n  one list of yesterday, today and tomorrow is cut into today and tomorrow by the start of its slots. From\n  Nekromonger's [tessera-strompreis](https://github.com/Nekromonger/tessera-strompreis).\n- **Next 24 hours only**, on every tile: the graph shows the 24 hours from the slot of now instead of today and\n  tomorrow, up to midnight while tomorrow's prices are not in yet. The meter's range and the card's average, lowest\n  and highest are of those 24 hours too. The card follows the tile.\n- German, from Nekromonger's translation.\n\n## 0.11.0\n- The top bar shows the price as your tiles do: the sensor, formula, unit and decimals of a price tile on the screen,\n  and the price of the current time slot. The first tile with a sensor gives it. Its own sensor and its two settings\n  (Price sensor for the top bar, Top bar: price formula, Top bar: unit) are gone, and so is the permission to read\n  that sensor. A screen without a price tile shows no price in the top bar.\n\n## 0.10.0\n- The price now in the top bar: place **Electricity price** on a page's top bar in the editor, under \"From plugins\".\n  It reads the price sensor chosen when the plugin is added (Price sensor for the top bar), through a formula of its\n  own and in EUR/kWh or ct/kWh: two settings in the plugin's details on the screen's Plugins tab, which change\n  without a build. A formula with a typo says \"Check the formula\".\n- The price of now comes from today's list at the current time slot, the same as the bar of now. The ENTSO-e tile\n  showed the day's average as the price of now: ENTSO-e keeps its lists only on its average-price sensor, whose\n  state is that average (issue #2). Without a list or a set clock, the sensor's state stays the price.\n\n## 0.9.0\n- Graph: bars or a stepped line, chosen per tile in the editor. The stepped line follows the price slot by slot in the\n  colours of the bars, with a dot for now; a feed-in price is a thin grey line under it. A tapped slot gets a line\n  down through it and a dot on each price.\n- Fill under the line (on by default): a faint fill down to zero, or to the feed-in price.\n- Grid lines (none by default): solid or dotted lines across the graph at the price labels it shows. The lines\n  that were there before were a pixel wide by mistake, so none showed.\n- The card shows the graph of the tile you open it from.\n\n## 0.8.1\n- A tapped bar shows its feed-in price too: after its time on a tile, where it fits, and on the card in the feed-in\n  line, with its time slot.\n\n## 0.8.0\n- The tariff is a formula you type, one for delivery and one for feed-in: `(p+0.12)*1.21`, `p-0.02`, or a number\n  alone for a fixed price. p is the sensor's price per kWh; + - * /, brackets and a decimal point or comma work.\n  A formula with a typo shows \"Check the formula\" in place of the price.\n- The a, b and c options of 0.7.0 are gone: type your tariff again as a formula.\n\n## 0.7.0\n- Your own tariff on top of the market price: the delivery price is (p + a) × b + c, with a for the energy tax and the\n  supplier's surcharge, b for the VAT and c added after it. b 0 and c your price make a fixed price.\n- An optional feed-in price, (p + a) × b + c with its own a, b and c. With it each bar of the graph runs from the\n  feed-in price up to the delivery price; the colours stay those of the delivery price.\n- The feed-in price of now under the price on the meter tile, where it has room, and under the price on the card.\n\n## 0.6.6\n- A sensor that reports per MWh shows its price per kWh, in EUR/kWh and in ct/kWh alike. Before, ct/kWh multiplied a\n  price per MWh by 100.\n- On the days the clock changes (23 or 25 hours), the bar of now, the times under the graph and the time slots of a\n  tapped bar and of the highest and lowest price are right. Before, they were an hour off after the change.\n- When tomorrow's prices come in another resolution than today's (hours beside quarters), the graph shows them in\n  today's, without gaps.\n- \"Choose a price sensor\" and \"No price\" fit on a small tile and on the card, in every language: without a price\n  the message takes the whole row, in a smaller font where needed. Before, it was cut off.\n\n## 0.6.5\n- The tiles also take the whole page (`full: true`): a tile as big as the grid, such as 5x5 on a 5x5 grid, was not offered before.\n- The editor shows the price with its unit.\n\n## 0.6.4\n- The tiles come in every size, from 1x1 up to 9x9 (before, at most 4x3).\n\n## 0.6.3\n- Graph: the bars share the whole width of the plot. Before, each bar had a whole number of pixels, so on a screen where 192 quarters did not divide the width the bars took only part of it.\n\n## 0.6.2\n- Card: the highest and the lowest price only count from now on, tomorrow included once it is known. A time slot of tomorrow says \"Tomorrow\" in front.\n\n## 0.6.1\n- The card is as wide as the glass, like Tessera's own graph.\n\n## 0.6.0\n- Card: the unit behind the average, the highest and the lowest. A tapped bar shows its price under its time slot in the middle, and the price of now stays at the left.\n\n## 0.5.4\n- Store picture (store.png) made on the bench.\n- Fixes found by the first real build: the GE-Spot tile is registered, no `strlcpy`, the Tomorrow label stays inside the card.\n- The name keeps the tile-label font, the price takes what is left.\n\n## 0.5.3\n- The graph shows from 2 wide and 2 high; smaller tiles show the price with the meter bar.\n\n## 0.5.2\n- Tile with a graph: the name at the left and the price of now at the right, like the small tile. A tapped bar shows its time in place of the name.\n\n## 0.5.1\n- Small tile like the meter bar tile: the name at the left, the price with its unit at the right.\n\n## 0.5.0\n- GE-Spot as a source: a third tile reads `today_interval_prices` and `tomorrow_interval_prices` (the `value` of each interval).\n\n## 0.4.1\n- Tapping a bar works on the full screen card too (needs API 0.12). High, low and average use the font of the history card.\n\n## 0.4.0\n- Tap a bar of the graph on a tile to see its price and time slot for a few seconds. Tap it again, or beside the bars, to open the card.\n\n## 0.3.1\n- Card header like the history card: price at the left, average in the middle, highest and lowest at the right with their time slot.\n\n## 0.3.0\n- Choose the unit: EUR/kWh or ct/kWh.\n- Time axis and price axis in the look of Tessera's history graph; the small tile is the meter's bar of cells.\n\n## 0.2.0\n- The graph shows quarter-hour prices when the sensor has them.\n- One tile per integration (Nord Pool, ENTSO-e), so the inspector lists only compatible sensors.\n\n## 0.1.0\n- First version: a tile with the electricity price now, a graph of today and tomorrow on bigger tiles and on a card.\n  Works with the Nord Pool and ENTSO-e sensors.\n"
+    "en": "# Changelog\n\n## 0.14.0\n- **Price axis starts at**, a new option on every tile: the graph's price axis starts at zero, as before, or at the\n  lowest price shown less a tenth of the span, so the differences stand out when every price is high. The card\n  follows the tile it opens from. ([#4](https://github.com/Heronimonimo/tessera-electricity-price/issues/4))\n\n## 0.13.1\n- Nothing changes on the screen. The picture on the Plugins page shows 0.13.0: the price per hour, the cheapest hours\n  marked on the graph and the colours.\n\n## 0.13.0\n- **Energi Data Service**: a fifth tile, **Electricity price (Energi Data Service)**, for the Danish prices of the HACS\n  `energidataservice` integration, in kr/kWh or øre/kWh. With **Next 24 hours only** it fills the hours after the\n  known prices with Carnot's forecast in fainter bars, when the forecast is on in the integration. The plugin also\n  speaks Danish now.\n- **Cheapest hours**, a new option on every tile: the graph marks the cheapest 1 to 6 hours still to come with a dark\n  stroke over their bars, and the card names them over the graph (\"Cheapest 02:00–05:00\"). **Cheapest hours as**\n  chooses each on its own, or the cheapest stretch in a row, for a dishwasher or a car. Off (0) until you set it.\n- **Price per**, a new option on every tile: every quarter of an hour, as before, or each hour as the average of its\n  four quarters. The price now, the graph, the lowest, highest and average follow it.\n- A tile takes half the layout memory it did (8000 in place of 16000), so more tiles fit on a screen: the graph and\n  the meter are each drawn in one part instead of one part per bar and per cell. They look and take taps as before.\n- These four come from Andware's [Elpris](https://github.com/Andware/tessera-energidata-price), built on this plugin.\n- **Show the name**, a new option of the tile: turn it off and the price has the whole row.\n- **Colours**, a new section of the tile's options: set **Cheap below** and **Too expensive above** in the tile's unit,\n  and the bars, the line and the meter are green below the first, red above the second and amber between, on the tile\n  and on its card. Left empty, the colours follow the day's lowest and highest price, as before. On a day when every\n  price is high, the whole graph is then red.\n- **Graph starts at**, a new option of the tile: the graph shows 24 hours from that hour, such as 13:00 to 13:00 the\n  next day, in place of today and tomorrow, on the tile and on its card. Before that hour it starts yesterday at that\n  hour. Only EPEX Spot keeps yesterday's prices; with the others those hours stay empty. After Nekromonger's\n  tessera-strompreis.\n- Needs Tessera 0.4.98 or later (plugin API 0.26).\n\n## 0.12.0\n- EPEX Spot: a fourth tile, **Electricity price (EPEX Spot)**, for the sensor of the HACS `epex_spot` integration. Its\n  one list of yesterday, today and tomorrow is cut into today and tomorrow by the start of its slots. From\n  Nekromonger's [tessera-strompreis](https://github.com/Nekromonger/tessera-strompreis).\n- **Next 24 hours only**, on every tile: the graph shows the 24 hours from the slot of now instead of today and\n  tomorrow, up to midnight while tomorrow's prices are not in yet. The meter's range and the card's average, lowest\n  and highest are of those 24 hours too. The card follows the tile.\n- German, from Nekromonger's translation.\n\n## 0.11.0\n- The top bar shows the price as your tiles do: the sensor, formula, unit and decimals of a price tile on the screen,\n  and the price of the current time slot. The first tile with a sensor gives it. Its own sensor and its two settings\n  (Price sensor for the top bar, Top bar: price formula, Top bar: unit) are gone, and so is the permission to read\n  that sensor. A screen without a price tile shows no price in the top bar.\n\n## 0.10.0\n- The price now in the top bar: place **Electricity price** on a page's top bar in the editor, under \"From plugins\".\n  It reads the price sensor chosen when the plugin is added (Price sensor for the top bar), through a formula of its\n  own and in EUR/kWh or ct/kWh: two settings in the plugin's details on the screen's Plugins tab, which change\n  without a build. A formula with a typo says \"Check the formula\".\n- The price of now comes from today's list at the current time slot, the same as the bar of now. The ENTSO-e tile\n  showed the day's average as the price of now: ENTSO-e keeps its lists only on its average-price sensor, whose\n  state is that average (issue #2). Without a list or a set clock, the sensor's state stays the price.\n\n## 0.9.0\n- Graph: bars or a stepped line, chosen per tile in the editor. The stepped line follows the price slot by slot in the\n  colours of the bars, with a dot for now; a feed-in price is a thin grey line under it. A tapped slot gets a line\n  down through it and a dot on each price.\n- Fill under the line (on by default): a faint fill down to zero, or to the feed-in price.\n- Grid lines (none by default): solid or dotted lines across the graph at the price labels it shows. The lines\n  that were there before were a pixel wide by mistake, so none showed.\n- The card shows the graph of the tile you open it from.\n\n## 0.8.1\n- A tapped bar shows its feed-in price too: after its time on a tile, where it fits, and on the card in the feed-in\n  line, with its time slot.\n\n## 0.8.0\n- The tariff is a formula you type, one for delivery and one for feed-in: `(p+0.12)*1.21`, `p-0.02`, or a number\n  alone for a fixed price. p is the sensor's price per kWh; + - * /, brackets and a decimal point or comma work.\n  A formula with a typo shows \"Check the formula\" in place of the price.\n- The a, b and c options of 0.7.0 are gone: type your tariff again as a formula.\n\n## 0.7.0\n- Your own tariff on top of the market price: the delivery price is (p + a) × b + c, with a for the energy tax and the\n  supplier's surcharge, b for the VAT and c added after it. b 0 and c your price make a fixed price.\n- An optional feed-in price, (p + a) × b + c with its own a, b and c. With it each bar of the graph runs from the\n  feed-in price up to the delivery price; the colours stay those of the delivery price.\n- The feed-in price of now under the price on the meter tile, where it has room, and under the price on the card.\n\n## 0.6.6\n- A sensor that reports per MWh shows its price per kWh, in EUR/kWh and in ct/kWh alike. Before, ct/kWh multiplied a\n  price per MWh by 100.\n- On the days the clock changes (23 or 25 hours), the bar of now, the times under the graph and the time slots of a\n  tapped bar and of the highest and lowest price are right. Before, they were an hour off after the change.\n- When tomorrow's prices come in another resolution than today's (hours beside quarters), the graph shows them in\n  today's, without gaps.\n- \"Choose a price sensor\" and \"No price\" fit on a small tile and on the card, in every language: without a price\n  the message takes the whole row, in a smaller font where needed. Before, it was cut off.\n\n## 0.6.5\n- The tiles also take the whole page (`full: true`): a tile as big as the grid, such as 5x5 on a 5x5 grid, was not offered before.\n- The editor shows the price with its unit.\n\n## 0.6.4\n- The tiles come in every size, from 1x1 up to 9x9 (before, at most 4x3).\n\n## 0.6.3\n- Graph: the bars share the whole width of the plot. Before, each bar had a whole number of pixels, so on a screen where 192 quarters did not divide the width the bars took only part of it.\n\n## 0.6.2\n- Card: the highest and the lowest price only count from now on, tomorrow included once it is known. A time slot of tomorrow says \"Tomorrow\" in front.\n\n## 0.6.1\n- The card is as wide as the glass, like Tessera's own graph.\n\n## 0.6.0\n- Card: the unit behind the average, the highest and the lowest. A tapped bar shows its price under its time slot in the middle, and the price of now stays at the left.\n\n## 0.5.4\n- Store picture (store.png) made on the bench.\n- Fixes found by the first real build: the GE-Spot tile is registered, no `strlcpy`, the Tomorrow label stays inside the card.\n- The name keeps the tile-label font, the price takes what is left.\n\n## 0.5.3\n- The graph shows from 2 wide and 2 high; smaller tiles show the price with the meter bar.\n\n## 0.5.2\n- Tile with a graph: the name at the left and the price of now at the right, like the small tile. A tapped bar shows its time in place of the name.\n\n## 0.5.1\n- Small tile like the meter bar tile: the name at the left, the price with its unit at the right.\n\n## 0.5.0\n- GE-Spot as a source: a third tile reads `today_interval_prices` and `tomorrow_interval_prices` (the `value` of each interval).\n\n## 0.4.1\n- Tapping a bar works on the full screen card too (needs API 0.12). High, low and average use the font of the history card.\n\n## 0.4.0\n- Tap a bar of the graph on a tile to see its price and time slot for a few seconds. Tap it again, or beside the bars, to open the card.\n\n## 0.3.1\n- Card header like the history card: price at the left, average in the middle, highest and lowest at the right with their time slot.\n\n## 0.3.0\n- Choose the unit: EUR/kWh or ct/kWh.\n- Time axis and price axis in the look of Tessera's history graph; the small tile is the meter's bar of cells.\n\n## 0.2.0\n- The graph shows quarter-hour prices when the sensor has them.\n- One tile per integration (Nord Pool, ENTSO-e), so the inspector lists only compatible sensors.\n\n## 0.1.0\n- First version: a tile with the electricity price now, a graph of today and tomorrow on bigger tiles and on a card.\n  Works with the Nord Pool and ENTSO-e sensors.\n"
    },
    "image": "store.png"
   },
