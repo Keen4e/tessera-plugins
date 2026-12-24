@@ -10,7 +10,7 @@
   "av_wall_panel_controls": {
    "likes": 4,
    "rating": 4.8,
-   "ratings": 8,
+   "ratings": 9,
    "homes": 28
   },
   "birthdays": {
@@ -29,7 +29,7 @@
    "likes": 12,
    "rating": 4.1,
    "ratings": 61,
-   "homes": 54
+   "homes": 55
   },
   "cinema": {
    "likes": 2,
@@ -65,7 +65,7 @@
    "likes": 44,
    "rating": 4.7,
    "ratings": 162,
-   "homes": 127
+   "homes": 128
   },
   "dwd_rain": {
    "likes": 8,
@@ -89,7 +89,7 @@
    "likes": 2,
    "rating": null,
    "ratings": 1,
-   "homes": 3
+   "homes": 4
   },
   "film_stasera": {
    "likes": 1,
@@ -100,7 +100,7 @@
   "flip_clock": {
    "likes": 51,
    "rating": 4.6,
-   "ratings": 226,
+   "ratings": 227,
    "homes": 133
   },
   "guition_relays": {
@@ -130,8 +130,8 @@
   "new_music": {
    "likes": 9,
    "rating": 4.5,
-   "ratings": 26,
-   "homes": 38
+   "ratings": 27,
+   "homes": 39
   },
   "ora": {
    "likes": 27,
@@ -195,8 +195,8 @@
   },
   "printer_monitor": {
    "likes": 1,
-   "rating": null,
-   "ratings": 2,
+   "rating": 4.7,
+   "ratings": 3,
    "homes": 13
   },
   "pv_overview": {
@@ -209,7 +209,7 @@
    "likes": 5,
    "rating": 4.9,
    "ratings": 7,
-   "homes": 19
+   "homes": 20
   },
   "samsung_washer": {
    "likes": 0,
@@ -226,7 +226,7 @@
   "screen_camera": {
    "likes": 35,
    "rating": 4.7,
-   "ratings": 159,
+   "ratings": 161,
    "homes": 131
   },
   "sd_photos": {
@@ -269,7 +269,7 @@
    "likes": 3,
    "rating": 4.2,
    "ratings": 28,
-   "homes": 30
+   "homes": 31
   },
   "textline": {
    "likes": 0,
@@ -281,7 +281,7 @@
    "likes": 20,
    "rating": 4.6,
    "ratings": 67,
-   "homes": 76
+   "homes": 77
   },
   "timers": {
    "likes": 16,
@@ -316,8 +316,8 @@
   "waste_collection": {
    "likes": 25,
    "rating": 4.6,
-   "ratings": 107,
-   "homes": 75
+   "ratings": 108,
+   "homes": 76
   },
   "waste_overview": {
    "likes": 11,
@@ -340,7 +340,7 @@
   "wifi_qr": {
    "likes": 15,
    "rating": 4.6,
-   "ratings": 44,
+   "ratings": 45,
    "homes": 31
   },
   "world_clock": {
